@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LeadFlow — Verified Leads Platform</title>
+<title>LeadFlow — Buy Real Leads. Grow Your Business.</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -34,10 +34,6 @@ tailwind.config = {
   .float-anim-d2{ animation: floatY 7s ease-in-out 3.6s infinite; }
   .float-anim-d3{ animation: floatY 7s ease-in-out 5.4s infinite; }
   @keyframes floatY { 0%,100%{transform:translateY(0) rotate(var(--r,0deg));} 50%{transform:translateY(-22px) rotate(var(--r,0deg));} }
-  @keyframes gentleFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
-  .gentle-float { animation: gentleFloat 5s ease-in-out infinite; }
-  .gentle-float-d1 { animation: gentleFloat 5s ease-in-out 1.5s infinite; }
-  .gentle-float-d2 { animation: gentleFloat 5s ease-in-out 3s infinite; }
   .glass-dark  { background: rgba(15,23,42,0.82); backdrop-filter: blur(14px); }
   .glass-light { background: rgba(255,255,255,0.78); backdrop-filter: blur(14px); }
   .sidebar-item.active { background: rgba(197,232,108,0.12); color:#c5e86c; border-right:3px solid #c5e86c; }
@@ -58,669 +54,408 @@ tailwind.config = {
   input:focus, select:focus, textarea:focus { outline:none; box-shadow:0 0 0 3px rgba(61,107,94,0.15); }
   .card-hover { transition: all .3s ease; }
   .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -12px rgba(15,23,42,0.18); }
-  .hero-icon-float { animation: heroIconFloat 8s ease-in-out infinite; }
-  .hero-icon-float:nth-child(2) { animation-delay: 1s; }
-  .hero-icon-float:nth-child(3) { animation-delay: 2s; }
-  .hero-icon-float:nth-child(4) { animation-delay: 3s; }
-  .hero-icon-float:nth-child(5) { animation-delay: 4s; }
-  @keyframes heroIconFloat { 0%,100%{transform:translateY(0) rotate(0deg)} 25%{transform:translateY(-18px) rotate(5deg)} 75%{transform:translateY(10px) rotate(-3deg)} }
-  .carousel-container { overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-  .carousel-container::-webkit-scrollbar { display:none; }
-  .carousel-card { scroll-snap-align:start; }
-  .step-pill { writing-mode:vertical-lr; transform:rotate(180deg); }
-  @keyframes dashMove { to { stroke-dashoffset: -20; } }
-  .dash-arrow { animation: dashMove 1.5s linear infinite; }
-  .grayscale-logo { filter: grayscale(100%); opacity:0.5; transition:all .3s; }
-  .grayscale-logo:hover { filter:grayscale(0); opacity:1; }
-  .pushpin { width:16px; height:16px; border-radius:50%; position:absolute; top:-8px; left:50%; transform:translateX(-50%); box-shadow:0 2px 4px rgba(0,0,0,0.2); }
+  .marquee-track { animation: marquee 28s linear infinite; }
+  @keyframes marquee { from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  .pin-note { position:relative; }
+  .pin-dot { position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:20px; height:20px; border-radius:9999px; box-shadow:0 3px 6px rgba(0,0,0,.25); }
+  .vertical-pill { writing-mode: vertical-rl; text-orientation: mixed; }
+  .dashed-arrow { border-left: 3px dashed #a3d900; }
+  .zigzag-scroll::-webkit-scrollbar{ display:none; }
+  .zigzag-scroll{ -ms-overflow-style:none; scrollbar-width:none; }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 
-<!-- ════════════════════ LANDING PAGE ════════════════════ -->
-<div id="landingShell" class="min-h-screen">
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════ PUBLIC LANDING PAGE ═══════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="landingShell" class="relative">
 
-  <!-- SECTION A — NAVBAR -->
-  <nav id="landingNavbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-40 glass-dark border border-white/10 rounded-full px-5 py-3 flex items-center gap-6 shadow-2xl w-[94%] max-w-5xl">
+  <!-- NAVBAR -->
+  <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 glass-dark border border-white/10 rounded-full px-5 py-3 flex items-center gap-6 shadow-2xl w-[94%] max-w-5xl">
     <div class="flex items-center gap-2">
-      <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-brand-lime rounded-lg flex items-center justify-center text-white font-bold text-sm">L</div>
+      <div class="w-8 h-8 bg-gradient-to-br from-emerald-400 to-lime-400 rounded-lg flex items-center justify-center text-white font-bold text-sm">L</div>
       <span class="text-white font-extrabold text-sm tracking-wide">LEADFLOW</span>
     </div>
     <div class="hidden md:flex items-center gap-6 text-sm text-gray-300">
-      <a href="#hero" class="hover:text-white transition">Home</a>
-      <a href="#leadPacks" class="hover:text-white transition">Packages</a>
-      <a href="#footerSection" class="hover:text-white transition">Contact us</a>
+      <a href="#home" class="hover:text-white transition">Home</a>
+      <div class="relative group">
+        <button class="hover:text-white transition flex items-center gap-1">Packages <i class="fas fa-chevron-down text-xs"></i></button>
+        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-44 bg-white rounded-xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
+          <a href="#packs" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Social Platforms</a>
+          <a href="#packs" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Practice Leads</a>
+        </div>
+      </div>
+      <a href="#contact" class="hover:text-white transition">Contact us</a>
     </div>
     <div class="ml-auto flex items-center gap-2.5">
-      <button onclick="showAuthPage('login')" class="px-4 py-2 bg-white text-slate-900 rounded-full text-sm font-semibold hover:bg-gray-100 transition">Log in</button>
-      <button onclick="showAuthPage('register')" class="px-4 py-2 border border-white/30 text-white rounded-full text-sm font-semibold hover:bg-white/10 transition">Register Now</button>
+      <button onclick="showAuthPage('login'); showShell('auth')" class="px-4 py-2 bg-white text-slate-900 rounded-full text-sm font-semibold hover:bg-gray-100 transition">Log in</button>
+      <button onclick="showAuthPage('register'); showShell('auth')" class="px-4 py-2 border border-white/30 text-white rounded-full text-sm font-semibold hover:bg-white/10 transition">Register Now</button>
     </div>
   </nav>
 
-  <!-- SECTION B — HERO SECTION -->
-  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-white via-slate-50 to-white pt-20 pb-12 px-4">
-    <!-- Floating platform icons -->
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="hero-icon-float absolute top-[15%] left-[8%] w-14 h-14 bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl shadow-lg flex items-center justify-center text-white text-2xl" style="transform:rotate(-12deg)"><i class="fab fa-instagram"></i></div>
-      <div class="hero-icon-float absolute top-[22%] right-[10%] w-14 h-14 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl shadow-lg flex items-center justify-center text-white text-2xl" style="transform:rotate(8deg)"><i class="fab fa-facebook-f"></i></div>
-      <div class="hero-icon-float absolute bottom-[30%] left-[5%] w-12 h-12 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-xl shadow-lg flex items-center justify-center text-white text-xl" style="transform:rotate(-6deg)"><i class="fab fa-snapchat-ghost"></i></div>
-      <div class="hero-icon-float absolute top-[60%] right-[7%] w-14 h-14 bg-gradient-to-br from-sky-500 to-blue-700 rounded-xl shadow-lg flex items-center justify-center text-white text-2xl" style="transform:rotate(15deg)"><i class="fab fa-linkedin-in"></i></div>
-      <div class="hero-icon-float absolute bottom-[18%] right-[25%] w-14 h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-xl shadow-lg flex items-center justify-center text-white text-2xl" style="transform:rotate(-8deg)"><i class="fab fa-youtube"></i></div>
-    </div>
-    <!-- Floating stats cards -->
-    <div class="absolute top-[18%] right-[3%] gentle-float hidden md:block">
-      <div class="bg-brand-dark text-white rounded-2xl px-5 py-4 shadow-2xl border border-white/10">
-        <div class="text-2xl font-extrabold">50K+</div>
-        <div class="text-xs text-gray-400 mt-1">Leads Delivered</div>
+  <!-- HERO -->
+  <section id="home" class="relative pt-40 pb-24 px-4 overflow-hidden bg-gradient-to-b from-white to-slate-50">
+    <!-- floating platform icons -->
+    <div class="pointer-events-none absolute inset-0 hidden lg:block max-w-6xl mx-auto">
+      <div class="float-anim absolute" style="--r:-8deg; top:6%; left:2%;">
+        <div class="w-14 h-14 bg-white rounded-2xl shadow-lg flex items-center justify-center text-2xl text-pink-500"><i class="fab fa-instagram"></i></div>
+      </div>
+      <div class="float-anim-d1 absolute" style="--r:10deg; top:14%; left:88%;">
+        <div class="w-14 h-14 bg-white rounded-2xl shadow-lg flex items-center justify-center text-2xl text-blue-600"><i class="fab fa-facebook-f"></i></div>
+      </div>
+      <div class="float-anim-d2 absolute" style="--r:-14deg; top:70%; left:4%;">
+        <div class="w-14 h-14 bg-white rounded-2xl shadow-lg flex items-center justify-center text-2xl text-yellow-400"><i class="fab fa-snapchat-ghost"></i></div>
+      </div>
+      <div class="float-anim-d3 absolute" style="--r:12deg; top:66%; left:90%;">
+        <div class="w-14 h-14 bg-white rounded-2xl shadow-lg flex items-center justify-center text-2xl text-sky-600"><i class="fab fa-linkedin-in"></i></div>
+      </div>
+      <div class="float-anim absolute" style="--r:6deg; top:38%; left:92%;">
+        <div class="w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-xl text-red-500"><i class="fab fa-youtube"></i></div>
+      </div>
+      <div class="float-anim-d1 absolute" style="--r:-6deg; top:42%; left:1%;">
+        <div class="w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-xl text-emerald-500"><i class="fas fa-bolt"></i></div>
       </div>
     </div>
-    <div class="absolute top-[45%] left-[2%] gentle-float-d1 hidden md:block">
-      <div class="bg-brand-dark text-white rounded-2xl px-5 py-4 shadow-2xl border border-white/10">
-        <div class="text-2xl font-extrabold">5</div>
-        <div class="text-xs text-gray-400 mt-1">Platforms</div>
-      </div>
+
+    <!-- floating stat cards -->
+    <div class="float-anim-d2 hidden md:block absolute top-24 right-[6%] bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-2xl">
+      <div class="text-lg font-extrabold text-lime-400">50K+</div>
+      <div class="text-xs text-gray-300">Leads Delivered</div>
     </div>
-    <div class="absolute bottom-[22%] right-[5%] gentle-float-d2 hidden md:block">
-      <div class="bg-brand-dark text-white rounded-2xl px-5 py-4 shadow-2xl border border-white/10">
-        <div class="text-2xl font-extrabold">100+</div>
-        <div class="text-xs text-gray-400 mt-1">Happy Clients</div>
-      </div>
+    <div class="float-anim hidden md:block absolute top-[46%] left-[6%] bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-2xl">
+      <div class="text-lg font-extrabold text-lime-400">5</div>
+      <div class="text-xs text-gray-300">Platforms</div>
     </div>
-    <!-- Center content -->
-    <div class="relative z-10 text-center max-w-3xl mx-auto">
-      <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-brand-dark leading-tight">
-        Buy Real <span class="bg-brand-lime text-brand-dark px-3 py-1 rounded-xl inline-block">Leads</span>. Grow Your Business.
+    <div class="float-anim-d3 hidden md:block absolute bottom-16 right-[10%] bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-2xl">
+      <div class="text-lg font-extrabold text-lime-400">100+</div>
+      <div class="text-xs text-gray-300">Happy Clients</div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.1] text-slate-900">
+        Buy Real <span class="bg-lime-300 rounded-lg px-2">Leads.</span><br>Grow Your Business.
       </h1>
-      <p class="text-lg md:text-xl text-slate-600 mt-6 max-w-2xl mx-auto leading-relaxed">
-        High-intent, verified leads from top social platforms. Filtered by audience. Delivered in 24 hours.
-      </p>
-      <div class="flex items-center justify-center gap-4 mt-8">
-        <button onclick="showAuthPage('login')" class="px-8 py-3.5 bg-brand-greenDark text-white rounded-full text-base font-bold hover:bg-brand-green transition shadow-lg">Log in</button>
-        <a href="#leadPacks" class="px-8 py-3.5 bg-slate-200 text-slate-700 rounded-full text-base font-semibold hover:bg-slate-300 transition">Explore Packages</a>
+      <p class="text-slate-500 text-base md:text-lg mt-6 max-w-xl mx-auto">High-intent, verified leads from top social platforms. Filtered by audience. Delivered in 24 hours.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+        <button onclick="showAuthPage('login'); showShell('auth')" class="px-6 py-3 rounded-full text-white font-semibold shadow-lg hover:opacity-90 transition" style="background:#1a4d2e;">Log in</button>
+        <a href="#packs" class="px-6 py-3 rounded-full bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200 transition">Explore Packages</a>
       </div>
     </div>
-    <!-- Media Coverage -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-full max-w-2xl px-4">
-      <p class="text-center text-xs text-slate-400 uppercase tracking-widest mb-3">Latest News & Media Coverage</p>
-      <div class="flex items-center justify-center gap-6 md:gap-10">
-        <div class="grayscale-logo text-xl font-bold text-slate-500"><i class="fab fa-google"></i> Google</div>
-        <div class="grayscale-logo text-xl font-bold text-slate-500"><i class="fab fa-youtube"></i> YT</div>
-        <div class="grayscale-logo text-xl font-bold text-slate-500"><i class="fab fa-instagram"></i> IG</div>
-        <div class="grayscale-logo text-xl font-bold text-slate-500"><i class="fas fa-newspaper"></i> Times</div>
-        <div class="grayscale-logo text-xl font-bold text-slate-500"><i class="fab fa-linkedin-in"></i> LI</div>
+
+    <!-- media coverage -->
+    <div class="relative z-10 max-w-4xl mx-auto mt-20 text-center">
+      <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-5">Latest News &amp; Media Coverage</p>
+      <div class="flex flex-wrap items-center justify-center gap-8 grayscale opacity-60">
+        <span class="font-serif text-xl font-bold">The Economic Herald</span>
+        <span class="font-sans text-xl font-black">BizToday</span>
+        <span class="font-serif text-xl italic">Startup Watch</span>
+        <span class="font-sans text-xl font-bold tracking-tight">MarketPulse</span>
+        <span class="font-serif text-xl font-bold">The Growth Wire</span>
       </div>
     </div>
   </section>
 
-  <!-- SECTION C — LEAD PACKS -->
-  <section id="leadPacks" class="bg-brand-dark py-16 md:py-24 px-4 md:px-8 lg:px-12">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-10">
+  <!-- LEAD PACKS -->
+  <section id="packs" class="py-20 px-4" style="background:#0f172a;">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <h2 class="text-3xl md:text-4xl font-extrabold text-white">Lead Packs</h2>
           <p class="text-gray-400 mt-2 max-w-md">Choose your platform, pick your audience, and start converting today.</p>
         </div>
-        <div class="flex gap-3">
-          <button onclick="showLandingTab('social')" id="landingTabSocial" class="px-5 py-2.5 bg-white text-brand-dark rounded-full text-sm font-bold flex items-center gap-2 transition">
-            Social Platforms <span class="bg-brand-lime text-brand-dark text-xs font-bold px-2 py-0.5 rounded-full">5</span>
+        <div class="flex bg-white rounded-full p-1 w-fit">
+          <button onclick="setLandingTab('platforms')" id="landingTabPlatforms" class="px-4 py-2 rounded-full text-sm font-semibold transition bg-slate-900 text-white">Social Platforms <span class="ml-1 text-lime-400">(5)</span></button>
+          <button onclick="setLandingTab('practice')" id="landingTabPractice" class="px-4 py-2 rounded-full text-sm font-semibold transition text-slate-600">Practice Leads <span class="ml-1 text-emerald-600">(4)</span></button>
+        </div>
+      </div>
+
+      <!-- Social Platforms bento -->
+      <div id="landingGridPlatforms" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-3xl p-7 relative overflow-hidden card-hover" style="background:#1a4d2e;">
+          <h3 class="text-2xl font-bold text-white">Instagram</h3>
+          <p class="text-gray-200 text-sm mt-2 max-w-[80%]">High-intent leads from DMs, Stories &amp; Reels. Filtered by age, gender &amp; location.</p>
+          <div class="text-6xl text-white/20 mt-8"><i class="fab fa-instagram"></i></div>
+          <button onclick="showAuthPage('login'); showShell('auth')" class="mt-6 inline-flex items-center gap-2 bg-white text-slate-900 rounded-full pl-2 pr-4 py-2 text-sm font-semibold">
+            <span class="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs"><i class="fas fa-arrow-right"></i></span> Buy Now
           </button>
-          <button onclick="showLandingTab('practice')" id="landingTabPractice" class="px-5 py-2.5 bg-white/10 text-white border border-white/20 rounded-full text-sm font-bold flex items-center gap-2 transition hover:bg-white/20">
-            Practice Leads <span class="bg-brand-lime/30 text-brand-lime text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+        </div>
+        <div class="rounded-3xl p-7 relative overflow-hidden card-hover" style="background:#e2e8f0;">
+          <h3 class="text-2xl font-bold text-slate-900">Facebook</h3>
+          <p class="text-slate-600 text-sm mt-2 max-w-[80%]">Targeted leads from Groups, Ads &amp; Marketplace ready for outreach.</p>
+          <div class="text-6xl text-slate-900/10 mt-8"><i class="fab fa-facebook"></i></div>
+          <button onclick="showAuthPage('login'); showShell('auth')" class="mt-6 inline-flex items-center gap-2 bg-slate-900 text-white rounded-full pl-2 pr-4 py-2 text-sm font-semibold">
+            <span class="w-6 h-6 rounded-full bg-white text-slate-900 flex items-center justify-center text-xs"><i class="fas fa-arrow-right"></i></span> Buy Now
+          </button>
+        </div>
+        <div class="rounded-3xl p-7 relative overflow-hidden card-hover" style="background:#c5e86c;">
+          <h3 class="text-2xl font-bold text-slate-900">LinkedIn</h3>
+          <p class="text-slate-700 text-sm mt-2 max-w-[80%]">B2B professionals &amp; decision makers perfect for high-ticket offers.</p>
+          <div class="text-6xl text-slate-900/10 mt-8"><i class="fab fa-linkedin"></i></div>
+          <button onclick="showAuthPage('login'); showShell('auth')" class="mt-6 inline-flex items-center gap-2 bg-slate-900 text-white rounded-full pl-2 pr-4 py-2 text-sm font-semibold">
+            <span class="w-6 h-6 rounded-full bg-white text-slate-900 flex items-center justify-center text-xs"><i class="fas fa-arrow-right"></i></span> Buy Now
+          </button>
+        </div>
+        <div class="md:col-span-2 rounded-3xl p-7 relative overflow-hidden card-hover bg-white">
+          <h3 class="text-2xl font-bold text-slate-900">YouTube</h3>
+          <p class="text-slate-500 text-sm mt-2 max-w-md">Engaged subscribers &amp; commenters from your niche with high conversion.</p>
+          <div class="text-5xl text-red-500/20 absolute right-8 top-6"><i class="fab fa-youtube"></i></div>
+          <button onclick="showAuthPage('login'); showShell('auth')" class="mt-6 inline-flex items-center gap-2 bg-slate-900 text-white rounded-full pl-2 pr-4 py-2 text-sm font-semibold">
+            <span class="w-6 h-6 rounded-full bg-white text-slate-900 flex items-center justify-center text-xs"><i class="fas fa-arrow-right"></i></span> Buy Now
+          </button>
+        </div>
+        <div class="rounded-3xl p-7 relative overflow-hidden card-hover" style="background:#e2e8f0;">
+          <h3 class="text-2xl font-bold text-slate-900">Snapchat</h3>
+          <p class="text-slate-600 text-sm mt-2">Gen-Z audience, quick responders for trendy products &amp; courses.</p>
+          <div class="text-5xl text-yellow-500/30 mt-6"><i class="fab fa-snapchat-ghost"></i></div>
+          <button onclick="showAuthPage('login'); showShell('auth')" class="mt-6 inline-flex items-center gap-2 bg-slate-900 text-white rounded-full pl-2 pr-4 py-2 text-sm font-semibold">
+            <span class="w-6 h-6 rounded-full bg-white text-slate-900 flex items-center justify-center text-xs"><i class="fas fa-arrow-right"></i></span> Buy Now
           </button>
         </div>
       </div>
-      <!-- Social Platforms Grid -->
-      <div id="landingSocialGrid">
-        <!-- ROW 1 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
-          <!-- Instagram -->
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover" style="background:#1a4d2e;">
-            <div class="relative z-10">
-              <h3 class="text-2xl font-extrabold text-white mb-2">Instagram</h3>
-              <p class="text-gray-300 text-sm leading-relaxed mb-5">High-intent leads from DMs, Stories & Reels. Filtered by age, gender & location.</p>
-              <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                <span class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand-dark"><i class="fas fa-arrow-right"></i></span>
-                <span class="text-white font-semibold text-sm">Buy Now</span>
-              </button>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl opacity-30 flex items-center justify-center text-white text-5xl"><i class="fab fa-instagram"></i></div>
-          </div>
-          <!-- Facebook -->
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover bg-slate-200">
-            <div class="relative z-10">
-              <h3 class="text-2xl font-extrabold text-brand-dark mb-2">Facebook</h3>
-              <p class="text-slate-600 text-sm leading-relaxed mb-5">Targeted leads from Groups, Ads & Marketplace ready for outreach.</p>
-              <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                <span class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white"><i class="fas fa-arrow-right"></i></span>
-                <span class="text-brand-dark font-semibold text-sm">Buy Now</span>
-              </button>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl opacity-20 flex items-center justify-center text-white text-5xl"><i class="fab fa-facebook-f"></i></div>
-          </div>
-          <!-- LinkedIn -->
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover" style="background:#c5e86c;">
-            <div class="relative z-10">
-              <h3 class="text-2xl font-extrabold text-brand-dark mb-2">LinkedIn</h3>
-              <p class="text-brand-dark/70 text-sm leading-relaxed mb-5">B2B professionals & decision makers perfect for high-ticket offers.</p>
-              <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                <span class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white"><i class="fas fa-arrow-right"></i></span>
-                <span class="text-brand-dark font-semibold text-sm">Buy Now</span>
-              </button>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-gradient-to-br from-sky-500 to-blue-700 rounded-2xl opacity-20 flex items-center justify-center text-white text-5xl"><i class="fab fa-linkedin-in"></i></div>
-          </div>
+
+      <!-- Practice Leads grid -->
+      <div id="landingGridPractice" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-3xl p-6 bg-white card-hover">
+          <div class="text-3xl text-pink-500"><i class="fas fa-venus"></i></div>
+          <h3 class="text-lg font-bold text-slate-900 mt-3">Girls Only</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Female-only leads. Best for beauty, fashion, and women-focused offers.</p>
+          <div class="text-emerald-700 font-extrabold mt-3">Rs.3 / lead</div>
         </div>
-        <!-- ROW 2 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- YouTube -->
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover bg-white border border-slate-100">
-            <div class="relative z-10">
-              <h3 class="text-2xl font-extrabold text-brand-dark mb-2">YouTube</h3>
-              <p class="text-slate-500 text-sm leading-relaxed mb-5">Engaged subscribers & commenters from your niche with high conversion.</p>
-              <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                <span class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white"><i class="fas fa-arrow-right"></i></span>
-                <span class="text-brand-dark font-semibold text-sm">Buy Now</span>
-              </button>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-gradient-to-br from-red-500 to-red-700 rounded-2xl opacity-15 flex items-center justify-center text-white text-5xl"><i class="fab fa-youtube"></i></div>
-          </div>
-          <!-- Snapchat -->
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover bg-slate-100">
-            <div class="relative z-10">
-              <h3 class="text-2xl font-extrabold text-brand-dark mb-2">Snapchat</h3>
-              <p class="text-slate-500 text-sm leading-relaxed mb-5">Gen-Z audience, quick responders for trendy products & courses.</p>
-              <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                <span class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white"><i class="fas fa-arrow-right"></i></span>
-                <span class="text-brand-dark font-semibold text-sm">Buy Now</span>
-              </button>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-2xl opacity-20 flex items-center justify-center text-white text-5xl"><i class="fab fa-snapchat-ghost"></i></div>
-          </div>
+        <div class="rounded-3xl p-6 bg-white card-hover">
+          <div class="text-3xl text-blue-500"><i class="fas fa-mars"></i></div>
+          <h3 class="text-lg font-bold text-slate-900 mt-3">Boys Only</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Male-only leads. Ideal for tech, finance, and gaming offers.</p>
+          <div class="text-emerald-700 font-extrabold mt-3">Rs.2 / lead</div>
         </div>
-        <!-- Audience Filter Pills -->
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <span class="text-gray-400 text-sm font-medium">Filter by Audience:</span>
-          <button class="px-4 py-2 bg-white/10 text-white border border-white/20 rounded-full text-sm font-medium hover:bg-white/20 transition">Housewife</button>
-          <button class="px-4 py-2 bg-white/10 text-white border border-white/20 rounded-full text-sm font-medium hover:bg-white/20 transition">Working Pro</button>
-          <button class="px-4 py-2 bg-white/10 text-white border border-white/20 rounded-full text-sm font-medium hover:bg-white/20 transition">Students</button>
-          <button class="px-4 py-2 bg-white/10 text-white border border-white/20 rounded-full text-sm font-medium hover:bg-white/20 transition">Business Owners</button>
-          <button class="px-4 py-2 bg-white/10 text-white border border-white/20 rounded-full text-sm font-medium hover:bg-white/20 transition">Job Seekers</button>
+        <div class="rounded-3xl p-6 bg-white card-hover">
+          <div class="text-3xl text-purple-500"><i class="fas fa-venus-mars"></i></div>
+          <h3 class="text-lg font-bold text-slate-900 mt-3">70% Girls / 30% Boys</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Majority female leads with male mix. Balanced for general campaigns.</p>
+          <div class="text-emerald-700 font-extrabold mt-3">Rs.2 / lead</div>
+        </div>
+        <div class="rounded-3xl p-6 bg-white card-hover">
+          <div class="text-3xl text-amber-500"><i class="fas fa-users"></i></div>
+          <h3 class="text-lg font-bold text-slate-900 mt-3">Mixed</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Perfectly balanced 50/50 mix for broad audience testing.</p>
+          <div class="text-emerald-700 font-extrabold mt-3">Rs.2 / lead</div>
         </div>
       </div>
-      <!-- Practice Leads Grid -->
-      <div id="landingPracticeGrid" class="hidden">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Girls Only -->
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover" style="background:#1a4d2e;">
-            <div class="relative z-10">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-lime mb-2">Practice Leads</div>
-              <h3 class="text-2xl font-extrabold text-white mb-1">Girls Only</h3>
-              <div class="text-brand-lime font-bold text-lg mb-2">₹3 / lead</div>
-              <p class="text-gray-300 text-sm leading-relaxed mb-4">100% Female leads. Best for beauty, fashion, and women-focused offers.</p>
-              <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                <span class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand-dark"><i class="fas fa-arrow-right"></i></span>
-                <span class="text-white font-semibold text-sm">Buy Now</span>
-              </button>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-pink-400 rounded-2xl opacity-20 flex items-center justify-center text-white text-4xl"><i class="fas fa-female"></i></div>
-          </div>
-          <!-- Boys Only -->
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover bg-slate-200">
-            <div class="relative z-10">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-green mb-2">Practice Leads</div>
-              <h3 class="text-2xl font-extrabold text-brand-dark mb-1">Boys Only</h3>
-              <div class="text-brand-green font-bold text-lg mb-2">₹2 / lead</div>
-              <p class="text-slate-600 text-sm leading-relaxed mb-4">100% Male leads. Ideal for tech, finance, and gaming offers.</p>
-              <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                <span class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white"><i class="fas fa-arrow-right"></i></span>
-                <span class="text-brand-dark font-semibold text-sm">Buy Now</span>
-              </button>
-            </div>
-          </div>
-          <!-- 70% Girls 30% Boys -->
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover" style="background:#c5e86c;">
-            <div class="relative z-10">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-greenDark mb-2">Practice Leads</div>
-              <h3 class="text-2xl font-extrabold text-brand-dark mb-1">70% Girls 30% Boys</h3>
-              <div class="text-brand-greenDark font-bold text-lg mb-2">₹2 / lead</div>
-              <p class="text-brand-dark/70 text-sm leading-relaxed mb-4">Majority female leads with male mix. Balanced for general campaigns.</p>
-              <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                <span class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white"><i class="fas fa-arrow-right"></i></span>
-                <span class="text-brand-dark font-semibold text-sm">Buy Now</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <!-- Mixed -->
-        <div class="mt-5">
-          <div class="rounded-3xl p-6 md:p-8 relative overflow-hidden card-hover bg-white border border-slate-100">
-            <div class="relative z-10 flex flex-col md:flex-row md:items-center gap-4">
-              <div class="flex-1">
-                <div class="text-xs font-bold uppercase tracking-wider text-brand-green mb-2">Practice Leads</div>
-                <h3 class="text-2xl font-extrabold text-brand-dark mb-1">Mixed Audience</h3>
-                <div class="text-brand-green font-bold text-lg mb-2">₹2 / lead</div>
-                <p class="text-slate-500 text-sm leading-relaxed mb-4">Perfectly balanced 50% Female, 50% Male mix for broad audience testing.</p>
-                <button onclick="showAuthPage('login')" class="flex items-center gap-2">
-                  <span class="w-10 h-10 bg-brand-dark rounded-full flex items-center justify-center text-white"><i class="fas fa-arrow-right"></i></span>
-                  <span class="text-brand-dark font-semibold text-sm">Buy Now</span>
-                </button>
-              </div>
-            </div>
-          </div>
+
+      <div class="mt-10">
+        <p class="text-gray-400 text-sm font-semibold mb-3">Filter by Audience:</p>
+        <div class="flex flex-wrap gap-2">
+          <button class="px-4 py-2 bg-white rounded-full text-sm font-semibold text-slate-700">Housewife</button>
+          <button class="px-4 py-2 bg-white rounded-full text-sm font-semibold text-slate-700">Working Pro</button>
+          <button class="px-4 py-2 bg-white rounded-full text-sm font-semibold text-slate-700">Students</button>
+          <button class="px-4 py-2 bg-white rounded-full text-sm font-semibold text-slate-700">Business Owners</button>
+          <button class="px-4 py-2 bg-white rounded-full text-sm font-semibold text-slate-700">Job Seekers</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION D — HOW IT WORKS -->
-  <section class="bg-white py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-5xl mx-auto text-center mb-14">
-      <p class="text-xs uppercase tracking-[.2em] text-brand-green font-bold mb-3">HOW IT WORKS</p>
-      <h2 class="text-3xl md:text-5xl font-extrabold text-brand-dark">Choose. Buy. Download. Earn.</h2>
-      <p class="text-slate-500 mt-4 max-w-xl mx-auto">Select your platform, purchase verified leads, download CSV, and start converting.</p>
-    </div>
-    <div class="max-w-5xl mx-auto space-y-6">
-      <!-- Step 1 -->
-      <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-        <div class="flex-1 rounded-2xl p-6 relative overflow-hidden card-hover" style="background:#ecfccb;">
-          <div class="absolute left-0 top-0 bottom-0 w-10 bg-brand-greenDark rounded-r-xl flex items-center justify-center">
-            <span class="step-pill text-white text-xs font-bold px-1">Step - 1</span>
-          </div>
-          <div class="pl-14">
-            <div class="text-3xl mb-2">📦</div>
-            <h3 class="text-xl font-extrabold text-brand-dark">Choose Your Package.</h3>
-            <p class="text-slate-600 text-sm mt-2">Select the platform and audience type that aligns with your business goals.</p>
-          </div>
+  <!-- HOW IT WORKS -->
+  <section class="py-24 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-xs uppercase tracking-[0.2em] text-emerald-700 font-bold text-center">How it works</p>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-center mt-3">Choose. Buy. Download. Earn.</h2>
+      <p class="text-slate-500 text-center mt-3 max-w-xl mx-auto">Select your platform, purchase verified leads, download CSV, and start converting.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+        <div class="rounded-3xl p-8 relative" style="background:#ecfccb;">
+          <span class="absolute -left-3 top-8 text-white text-xs font-bold px-2 py-3 rounded-lg vertical-pill" style="background:#1a4d2e;">Step - 1</span>
+          <div class="text-3xl ml-4">📦</div>
+          <h3 class="text-xl font-bold text-slate-900 mt-4 ml-4">Choose Your Package.</h3>
+          <p class="text-slate-600 text-sm mt-2 ml-4">Select the platform and audience type that aligns with your business goals.</p>
         </div>
-        <div class="hidden md:flex flex-col items-center">
-          <svg width="40" height="80"><line x1="20" y1="0" x2="40" y2="80" stroke="#c5e86c" stroke-width="2" stroke-dasharray="6,4" class="dash-arrow"/></svg>
+        <div class="rounded-3xl p-8 relative" style="background:#f1f5f9;">
+          <span class="absolute -left-3 top-8 text-white text-xs font-bold px-2 py-3 rounded-lg vertical-pill" style="background:#0f172a;">Step - 2</span>
+          <div class="text-3xl ml-4">🎯</div>
+          <h3 class="text-xl font-bold text-slate-900 mt-4 ml-4">Select Lead Count.</h3>
+          <p class="text-slate-600 text-sm mt-2 ml-4">Pick how many leads you need — 50, 100, 250, or custom. Price auto-calculates.</p>
         </div>
-      </div>
-      <!-- Step 2 -->
-      <div class="flex flex-col md:flex-row-reverse items-center gap-4 md:gap-8">
-        <div class="flex-1 rounded-2xl p-6 relative overflow-hidden card-hover" style="background:#f1f5f9;">
-          <div class="absolute left-0 top-0 bottom-0 w-10 bg-brand-dark rounded-r-xl flex items-center justify-center">
-            <span class="step-pill text-white text-xs font-bold px-1">Step - 2</span>
-          </div>
-          <div class="pl-14">
-            <div class="text-3xl mb-2">🎓</div>
-            <h3 class="text-xl font-extrabold text-brand-dark">Select Lead Count.</h3>
-            <p class="text-slate-600 text-sm mt-2">Pick how many leads you need — 50, 100, 250, or custom. Price auto-calculates.</p>
-          </div>
+        <div class="rounded-3xl p-8 relative" style="background:#ecfccb;">
+          <span class="absolute -left-3 top-8 text-white text-xs font-bold px-2 py-3 rounded-lg vertical-pill" style="background:#1a4d2e;">Step - 3</span>
+          <div class="text-3xl ml-4">🚀</div>
+          <h3 class="text-xl font-bold text-slate-900 mt-4 ml-4">Make Payment.</h3>
+          <p class="text-slate-600 text-sm mt-2 ml-4">Pay securely via UPI, Card, or Wallet. Instant confirmation.</p>
         </div>
-        <div class="hidden md:flex flex-col items-center">
-          <svg width="40" height="80"><line x1="20" y1="0" x2="0" y2="80" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4" class="dash-arrow"/></svg>
-        </div>
-      </div>
-      <!-- Step 3 -->
-      <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-        <div class="flex-1 rounded-2xl p-6 relative overflow-hidden card-hover" style="background:#ecfccb;">
-          <div class="absolute left-0 top-0 bottom-0 w-10 bg-brand-greenDark rounded-r-xl flex items-center justify-center">
-            <span class="step-pill text-white text-xs font-bold px-1">Step - 3</span>
-          </div>
-          <div class="pl-14">
-            <div class="text-3xl mb-2">🚀</div>
-            <h3 class="text-xl font-extrabold text-brand-dark">Make Payment.</h3>
-            <p class="text-slate-600 text-sm mt-2">Pay securely via UPI, Card, or Wallet. Instant confirmation.</p>
-          </div>
-        </div>
-        <div class="hidden md:flex flex-col items-center">
-          <svg width="40" height="80"><line x1="20" y1="0" x2="40" y2="80" stroke="#c5e86c" stroke-width="2" stroke-dasharray="6,4" class="dash-arrow"/></svg>
-        </div>
-      </div>
-      <!-- Step 4 -->
-      <div class="flex flex-col md:flex-row-reverse items-center gap-4 md:gap-8">
-        <div class="flex-1 rounded-2xl p-6 relative overflow-hidden card-hover" style="background:#f1f5f9;">
-          <div class="absolute left-0 top-0 bottom-0 w-10 bg-brand-dark rounded-r-xl flex items-center justify-center">
-            <span class="step-pill text-white text-xs font-bold px-1">Step - 4</span>
-          </div>
-          <div class="pl-14">
-            <div class="text-3xl mb-2">💰</div>
-            <h3 class="text-xl font-extrabold text-brand-dark">Download & Convert.</h3>
-            <p class="text-slate-600 text-sm mt-2">Get your CSV within 24 hours. Start calling, messaging, and closing deals.</p>
-          </div>
+        <div class="rounded-3xl p-8 relative" style="background:#f1f5f9;">
+          <span class="absolute -left-3 top-8 text-white text-xs font-bold px-2 py-3 rounded-lg vertical-pill" style="background:#0f172a;">Step - 4</span>
+          <div class="text-3xl ml-4">💰</div>
+          <h3 class="text-xl font-bold text-slate-900 mt-4 ml-4">Download &amp; Convert.</h3>
+          <p class="text-slate-600 text-sm mt-2 ml-4">Get your CSV within 24 hours. Start calling, messaging, and closing deals.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION E — LEAD TYPES -->
-  <section class="bg-slate-50 py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-5xl mx-auto text-center mb-14">
-      <h2 class="text-3xl md:text-5xl font-extrabold text-brand-dark">Choose Your Lead Type</h2>
-      <p class="text-slate-500 mt-4 max-w-xl mx-auto">Explore audience-specific leads and discover the perfect match for your campaign.</p>
-    </div>
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Card 1 -->
-      <div class="bg-white rounded-2xl p-6 shadow-md card-hover relative pt-8">
-        <div class="pushpin" style="background:#c5e86c;"></div>
-        <div class="text-3xl mb-3">🎬</div>
-        <h3 class="text-lg font-extrabold text-brand-dark">Housewife Leads</h3>
-        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Verified home-makers interested in extra income, online work, and skill-building opportunities.</p>
-      </div>
-      <!-- Card 2 -->
-      <div class="bg-white rounded-2xl p-6 shadow-md card-hover relative pt-8">
-        <div class="pushpin" style="background:#3d6b5e;"></div>
-        <div class="text-3xl mb-3">🤖</div>
-        <h3 class="text-lg font-extrabold text-brand-dark">Working Pro Leads</h3>
-        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Active professionals looking for side income, freelancing, and career growth.</p>
-      </div>
-      <!-- Card 3 -->
-      <div class="bg-white rounded-2xl p-6 shadow-md card-hover relative pt-8">
-        <div class="pushpin" style="background:#f59e0b;"></div>
-        <div class="text-3xl mb-3">📱</div>
-        <h3 class="text-lg font-extrabold text-brand-dark">Student Leads</h3>
-        <p class="text-slate-500 text-sm mt-2 leading-relaxed">College students and freshers eager to learn digital skills and earn online.</p>
-      </div>
-      <!-- Card 4 -->
-      <div class="bg-white rounded-2xl p-6 shadow-md card-hover relative pt-8">
-        <div class="pushpin" style="background:#ef4444;"></div>
-        <div class="text-3xl mb-3">🎨</div>
-        <h3 class="text-lg font-extrabold text-brand-dark">Business Owner Leads</h3>
-        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Entrepreneurs and shop owners wanting to scale via digital marketing.</p>
-      </div>
-      <!-- Card 5 -->
-      <div class="bg-white rounded-2xl p-6 shadow-md card-hover relative pt-8">
-        <div class="pushpin" style="background:#6366f1;"></div>
-        <div class="text-3xl mb-3">💼</div>
-        <h3 class="text-lg font-extrabold text-brand-dark">Job Seeker Leads</h3>
-        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Candidates actively looking for work-from-home and freelance opportunities.</p>
-      </div>
-      <!-- Card 6 -->
-      <div class="bg-white rounded-2xl p-6 shadow-md card-hover relative pt-8">
-        <div class="pushpin" style="background:#c5e86c;"></div>
-        <div class="text-3xl mb-3">🚀</div>
-        <h3 class="text-lg font-extrabold text-brand-dark">Mixed Audience</h3>
-        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Diverse leads across all categories for broad-reach campaigns.</p>
+  <!-- LEAD TYPES -->
+  <section class="py-24 px-4 bg-slate-50">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-center">Choose Your Lead Type</h2>
+      <p class="text-slate-500 text-center mt-3 max-w-xl mx-auto">Explore audience-specific leads and discover the perfect match for your campaign.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+        <div class="pin-note bg-white rounded-2xl p-6 shadow-md rotate-[-1deg] card-hover">
+          <span class="pin-dot bg-pink-500"></span>
+          <div class="text-2xl">🏠</div>
+          <h3 class="font-bold text-slate-900 mt-2">Housewife Leads</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Verified home-makers interested in extra income, online work, and skill-building opportunities.</p>
+        </div>
+        <div class="pin-note bg-white rounded-2xl p-6 shadow-md rotate-[1deg] card-hover">
+          <span class="pin-dot bg-blue-500"></span>
+          <div class="text-2xl">💼</div>
+          <h3 class="font-bold text-slate-900 mt-2">Working Pro Leads</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Active professionals looking for side income, freelancing, and career growth.</p>
+        </div>
+        <div class="pin-note bg-white rounded-2xl p-6 shadow-md rotate-[-1.5deg] card-hover">
+          <span class="pin-dot bg-amber-500"></span>
+          <div class="text-2xl">🎓</div>
+          <h3 class="font-bold text-slate-900 mt-2">Student Leads</h3>
+          <p class="text-slate-500 text-sm mt-1.5">College students and freshers eager to learn digital skills and earn online.</p>
+        </div>
+        <div class="pin-note bg-white rounded-2xl p-6 shadow-md rotate-[1.5deg] card-hover">
+          <span class="pin-dot bg-emerald-500"></span>
+          <div class="text-2xl">🏢</div>
+          <h3 class="font-bold text-slate-900 mt-2">Business Owner Leads</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Entrepreneurs and shop owners wanting to scale via digital marketing.</p>
+        </div>
+        <div class="pin-note bg-white rounded-2xl p-6 shadow-md rotate-[-1deg] card-hover">
+          <span class="pin-dot bg-violet-500"></span>
+          <div class="text-2xl">🔎</div>
+          <h3 class="font-bold text-slate-900 mt-2">Job Seeker Leads</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Candidates actively looking for work-from-home and freelance opportunities.</p>
+        </div>
+        <div class="pin-note bg-white rounded-2xl p-6 shadow-md rotate-[1deg] card-hover">
+          <span class="pin-dot bg-red-500"></span>
+          <div class="text-2xl">🚀</div>
+          <h3 class="font-bold text-slate-900 mt-2">Mixed Audience</h3>
+          <p class="text-slate-500 text-sm mt-1.5">Diverse leads across all categories for broad-reach campaigns.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION F — TESTIMONIALS -->
-  <section class="bg-brand-dark py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto">
-      <p class="text-xs uppercase tracking-[.2em] text-brand-lime font-bold mb-3">CLIENT VOICES</p>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-10">Businesses Trust Our Leads</h2>
-      <div class="relative">
-        <div id="testimonialCarousel" class="carousel-container flex gap-5 pb-4">
-          <!-- Card 1 -->
-          <div class="carousel-card flex-shrink-0 w-72 rounded-2xl overflow-hidden card-hover bg-white/5 border border-white/10">
-            <div class="relative h-48 overflow-hidden">
-              <img src="https://picsum.photos/seed/client1/300/200" alt="Client" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-              <button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/40 transition"><i class="fas fa-play text-sm"></i></button>
-            </div>
-            <div class="p-5">
-              <h4 class="text-white font-bold">Priya <span class="text-brand-lime">Sharma</span></h4>
-              <p class="text-gray-400 text-sm mt-2 leading-relaxed">"Got 200 Instagram leads and converted 35% within a week. Amazing quality!"</p>
-            </div>
-          </div>
-          <!-- Card 2 -->
-          <div class="carousel-card flex-shrink-0 w-72 rounded-2xl overflow-hidden card-hover bg-white/5 border border-white/10">
-            <div class="relative h-48 overflow-hidden">
-              <img src="https://picsum.photos/seed/client2/300/200" alt="Client" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-              <button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/40 transition"><i class="fas fa-play text-sm"></i></button>
-            </div>
-            <div class="p-5">
-              <h4 class="text-white font-bold">Rahul <span class="text-brand-lime">Verma</span></h4>
-              <p class="text-gray-400 text-sm mt-2 leading-relaxed">"LinkedIn B2B leads are gold. Closed 3 high-ticket clients from 100 leads."</p>
-            </div>
-          </div>
-          <!-- Card 3 -->
-          <div class="carousel-card flex-shrink-0 w-72 rounded-2xl overflow-hidden card-hover bg-white/5 border border-white/10">
-            <div class="relative h-48 overflow-hidden">
-              <img src="https://picsum.photos/seed/client3/300/200" alt="Client" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-              <button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/40 transition"><i class="fas fa-play text-sm"></i></button>
-            </div>
-            <div class="p-5">
-              <h4 class="text-white font-bold">Anita <span class="text-brand-lime">Patel</span></h4>
-              <p class="text-gray-400 text-sm mt-2 leading-relaxed">"Housewife leads converted like crazy for my cooking course. 40% rate!"</p>
-            </div>
-          </div>
-          <!-- Card 4 -->
-          <div class="carousel-card flex-shrink-0 w-72 rounded-2xl overflow-hidden card-hover bg-white/5 border border-white/10">
-            <div class="relative h-48 overflow-hidden">
-              <img src="https://picsum.photos/seed/client4/300/200" alt="Client" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-              <button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/40 transition"><i class="fas fa-play text-sm"></i></button>
-            </div>
-            <div class="p-5">
-              <h4 class="text-white font-bold">Vikram <span class="text-brand-lime">Singh</span></h4>
-              <p class="text-gray-400 text-sm mt-2 leading-relaxed">"Best investment for my startup. Snapchat leads brought Gen-Z customers."</p>
-            </div>
-          </div>
-          <!-- Card 5 -->
-          <div class="carousel-card flex-shrink-0 w-72 rounded-2xl overflow-hidden card-hover bg-white/5 border border-white/10">
-            <div class="relative h-48 overflow-hidden">
-              <img src="https://picsum.photos/seed/client5/300/200" alt="Client" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-              <button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/40 transition"><i class="fas fa-play text-sm"></i></button>
-            </div>
-            <div class="p-5">
-              <h4 class="text-white font-bold">Meera <span class="text-brand-lime">Reddy</span></h4>
-              <p class="text-gray-400 text-sm mt-2 leading-relaxed">"Facebook leads quality is unmatched. Running 3rd batch now. Highly recommend."</p>
-            </div>
-          </div>
-        </div>
-        <!-- Carousel arrows -->
-        <button onclick="scrollCarousel(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 w-12 h-12 bg-brand-greenDark rounded-full flex items-center justify-center text-white shadow-lg hover:bg-brand-green transition z-10"><i class="fas fa-chevron-left"></i></button>
-        <button onclick="scrollCarousel(1)" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 w-12 h-12 bg-brand-greenDark rounded-full flex items-center justify-center text-white shadow-lg hover:bg-brand-green transition z-10"><i class="fas fa-chevron-right"></i></button>
+  <!-- TESTIMONIALS -->
+  <section class="py-24 px-4 bg-white overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-xs uppercase tracking-[0.2em] text-emerald-700 font-bold text-center">Client voices</p>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-center mt-3">Businesses Trust Our Leads</h2>
+      <div class="flex items-center gap-3 justify-center mt-6">
+        <button onclick="scrollTestimonials(-1)" class="w-10 h-10 rounded-full flex items-center justify-center text-white" style="background:#1a4d2e;"><i class="fas fa-chevron-left"></i></button>
+        <button onclick="scrollTestimonials(1)" class="w-10 h-10 rounded-full flex items-center justify-center text-white" style="background:#1a4d2e;"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div id="testimonialTrack" class="flex gap-5 overflow-x-auto zigzag-scroll mt-10 pb-4 scroll-smooth">
+        <!-- injected by JS -->
       </div>
     </div>
   </section>
 
-  <!-- SECTION G — WHY US -->
-  <section class="bg-white py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-14">
-        <h2 class="text-3xl md:text-5xl font-extrabold text-brand-dark">Why Us?</h2>
-        <p class="text-slate-500 mt-4 max-w-xl mx-auto">We Don't Just Sell Data. We Deliver Results.</p>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-        <!-- Left: Stats -->
-        <div class="space-y-6">
-          <div class="flex items-center gap-5">
-            <div class="w-16 h-16 bg-brand-lime rounded-2xl flex items-center justify-center text-brand-dark text-2xl font-extrabold">100+</div>
-            <div>
-              <h3 class="text-xl font-bold text-brand-dark">Verified Sources</h3>
-              <p class="text-slate-500 text-sm">Leads sourced from 100+ verified social media channels and communities.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-5">
-            <div class="w-16 h-16 bg-brand-greenDark rounded-2xl flex items-center justify-center text-white text-2xl font-extrabold">300K+</div>
-            <div>
-              <h3 class="text-xl font-bold text-brand-dark">Leads Delivered</h3>
-              <p class="text-slate-500 text-sm">Over 300,000 leads delivered to businesses across India and beyond.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 mt-4">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-rose-400 flex items-center justify-center text-white text-xs font-bold">P</div>
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-400 flex items-center justify-center text-white text-xs font-bold">R</div>
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-400 flex items-center justify-center text-white text-xs font-bold">A</div>
-            <span class="text-slate-500 text-sm">+97 more happy clients</span>
+  <!-- WHY US -->
+  <section class="py-24 px-4" style="background:#0f172a;">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white">Why Us?</h2>
+      <p class="text-gray-400 mt-2">We Don't Just Sell Data. We Deliver Results.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14 text-left">
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8">
+          <div class="grid grid-cols-2 gap-6">
+            <div><div class="text-3xl font-extrabold text-lime-400">100+</div><div class="text-gray-400 text-sm mt-1">Verified Sources</div></div>
+            <div><div class="text-3xl font-extrabold text-lime-400">300K+</div><div class="text-gray-400 text-sm mt-1">Leads Delivered</div></div>
           </div>
         </div>
-        <!-- Right: Buy Without Limits -->
-        <div class="relative">
-          <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200">
-            <h3 class="text-2xl font-extrabold text-brand-dark mb-3">Buy Without Limits</h3>
-            <p class="text-slate-500 text-sm leading-relaxed mb-6">No subscriptions, no commitments. Purchase exactly the leads you need, when you need them. Our dashboard gives you full control over quantities, audiences, and budgets.</p>
-            <!-- Mock dashboard UI -->
-            <div class="bg-brand-dark rounded-2xl p-5 text-white">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-8 h-8 bg-gradient-to-br from-emerald-400 to-brand-lime rounded-lg flex items-center justify-center font-bold">L</div>
-                <span class="font-bold text-sm">LEADFLOW Dashboard</span>
-              </div>
-              <div class="grid grid-cols-3 gap-3 mb-3">
-                <div class="bg-white/10 rounded-xl p-3 text-center"><div class="text-xs text-gray-400">Leads</div><div class="text-lg font-bold text-brand-lime">1,250</div></div>
-                <div class="bg-white/10 rounded-xl p-3 text-center"><div class="text-xs text-gray-400">Orders</div><div class="text-lg font-bold">12</div></div>
-                <div class="bg-white/10 rounded-xl p-3 text-center"><div class="text-xs text-gray-400">Balance</div><div class="text-lg font-bold">₹8K</div></div>
-              </div>
-              <div class="bg-white/10 rounded-xl p-3 flex items-center gap-3">
-                <div class="w-8 h-8 bg-pink-500/20 rounded-lg flex items-center justify-center text-pink-400"><i class="fab fa-instagram text-sm"></i></div>
-                <div class="flex-1"><div class="text-sm font-semibold">Instagram Leads</div><div class="text-xs text-gray-400">50 leads — ₹1,000</div></div>
-                <div class="bg-brand-lime text-brand-dark text-xs font-bold px-2 py-1 rounded-lg">Buy</div>
-              </div>
-            </div>
-          </div>
+        <div class="rounded-3xl p-8 text-white" style="background:linear-gradient(135deg,#1a4d2e,#3d6b5e);">
+          <h3 class="text-xl font-bold">Buy Without Limits</h3>
+          <p class="text-gray-200 text-sm mt-2">Scale from 50 leads to 50,000 — no caps, no waiting lists, just verified contacts on demand.</p>
         </div>
       </div>
-      <p class="text-center text-slate-500 text-sm mt-10 max-w-2xl mx-auto">Loved by thousands who turned cold outreach into real income and growth opportunities online</p>
+      <p class="text-gray-400 mt-12 max-w-lg mx-auto">Loved by thousands who turned cold outreach into real income and growth opportunities online.</p>
     </div>
   </section>
 
-  <!-- SECTION H — FAQ -->
-  <section class="bg-slate-50 py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-      <!-- Left -->
+  <!-- FAQ -->
+  <section id="faq-landing" class="py-24 px-4 bg-white">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14">
       <div>
-        <p class="text-xs uppercase tracking-[.2em] text-brand-green font-bold mb-3">FAQ</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark leading-tight">What would you like to know about Us</h2>
-        <!-- Floating social icons -->
-        <div class="mt-8 flex items-center gap-4 relative">
-          <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white gentle-float"><i class="fab fa-instagram"></i></div>
-          <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-full flex items-center justify-center text-white gentle-float-d1"><i class="fab fa-facebook-f"></i></div>
-          <div class="w-12 h-12 bg-gradient-to-br from-sky-500 to-blue-700 rounded-full flex items-center justify-center text-white gentle-float-d2"><i class="fab fa-linkedin-in"></i></div>
-          <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center text-white gentle-float"><i class="fab fa-youtube"></i></div>
-          <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-full flex items-center justify-center text-white gentle-float-d1"><i class="fab fa-snapchat-ghost"></i></div>
-        </div>
+        <p class="text-xs uppercase tracking-[0.2em] text-emerald-700 font-bold">FAQ</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-3">What would you like to know about Us</h2>
       </div>
-      <!-- Right: Accordion -->
-      <div class="space-y-3">
-        <details class="bg-white rounded-2xl border border-slate-100 shadow-sm group">
-          <summary class="px-6 py-4 flex items-center justify-between cursor-pointer font-semibold text-brand-dark">
-            What happens after I buy?
-            <i class="fas fa-chevron-down chev text-slate-400"></i>
-          </summary>
-          <div class="px-6 pb-4 text-slate-500 text-sm leading-relaxed">You get instant access to your dashboard with CSV download option. Leads are delivered within 24 hours and you can start reaching out immediately.</div>
-        </details>
-        <details class="bg-white rounded-2xl border border-slate-100 shadow-sm group">
-          <summary class="px-6 py-4 flex items-center justify-between cursor-pointer font-semibold text-brand-dark">
-            Can I get sample leads before purchasing?
-            <i class="fas fa-chevron-down chev text-slate-400"></i>
-          </summary>
-          <div class="px-6 pb-4 text-slate-500 text-sm leading-relaxed">Yes, we offer a sample pack of 10 leads for first-time users at a nominal cost so you can verify quality before committing.</div>
-        </details>
-        <details class="bg-white rounded-2xl border border-slate-100 shadow-sm group">
-          <summary class="px-6 py-4 flex items-center justify-between cursor-pointer font-semibold text-brand-dark">
-            What makes these different from cold calling data?
-            <i class="fas fa-chevron-down chev text-slate-400"></i>
-          </summary>
-          <div class="px-6 pb-4 text-slate-500 text-sm leading-relaxed">Our leads are sourced from active social platforms where users have shown intent, filtered by niche and demographics. They're warm leads, not random cold data.</div>
-        </details>
-        <details class="bg-white rounded-2xl border border-slate-100 shadow-sm group">
-          <summary class="px-6 py-4 flex items-center justify-between cursor-pointer font-semibold text-brand-dark">
-            Is there a refund if leads are invalid?
-            <i class="fas fa-chevron-down chev text-slate-400"></i>
-          </summary>
-          <div class="px-6 pb-4 text-slate-500 text-sm leading-relaxed">We verify all leads before delivery. If invalid contacts exceed 10%, we offer instant replacement credits to your wallet.</div>
-        </details>
-        <details class="bg-white rounded-2xl border border-slate-100 shadow-sm group">
-          <summary class="px-6 py-4 flex items-center justify-between cursor-pointer font-semibold text-brand-dark">
-            Can I filter leads by location and age?
-            <i class="fas fa-chevron-down chev text-slate-400"></i>
-          </summary>
-          <div class="px-6 pb-4 text-slate-500 text-sm leading-relaxed">Absolutely. Each package lets you filter by audience type (Housewife, Students, Working Pro, etc.) and we support location-based filtering on select platforms.</div>
-        </details>
-      </div>
+      <div class="space-y-3" id="landingFaqList"></div>
     </div>
   </section>
 
-  <!-- SECTION I — FOOTER -->
-  <section id="footerSection" class="bg-brand-dark pt-16 pb-8 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12">
-        <!-- Left: Founder -->
-        <div>
-          <h3 class="text-2xl font-extrabold text-white mb-4">From the Founder's Desk!!</h3>
-          <p class="text-gray-400 leading-relaxed mb-6">"We started LeadFlow because we saw how hard it was for small businesses to find real, interested customers. Every lead we deliver is someone who's already shown interest — not just a name on a list. That's our promise."</p>
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-brand-lime flex items-center justify-center text-white font-bold">FA</div>
-            <div>
-              <div class="text-white font-bold">Farhin Almas</div>
-              <div class="text-gray-400 text-sm">Founder, LeadFlow</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 mt-4">
-            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-400 to-rose-400 flex items-center justify-center text-white text-xs font-bold">P</div>
-            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-indigo-400 flex items-center justify-center text-white text-xs font-bold">R</div>
-            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center text-white text-xs font-bold">A</div>
-          </div>
-        </div>
-        <!-- Right: Contact Form -->
-        <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
-          <h3 class="text-xl font-bold text-white mb-5">Contact Us</h3>
-          <form onsubmit="event.preventDefault(); toast('Message sent! We will contact you soon.','success');" class="space-y-4">
-            <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 bg-white/10 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-brand-lime" />
-            <input type="email" required placeholder="Your Email" class="w-full px-4 py-3 bg-white/10 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-brand-lime" />
-            <input type="tel" placeholder="Phone Number" class="w-full px-4 py-3 bg-white/10 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-brand-lime" />
-            <button type="submit" class="w-full py-3 rounded-xl font-semibold hover:opacity-90 transition" style="background:#c5e86c; color:#0f172a;">Contact Us</button>
-          </form>
+  <!-- FOOTER -->
+  <footer id="contact" class="pt-20 pb-8 px-4" style="background:#0f172a;">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 pb-14 border-b border-white/10">
+      <div>
+        <h3 class="text-2xl font-extrabold text-white">From the Founder's Desk!!</h3>
+        <p class="text-gray-400 mt-4 italic">"We built LeadFlow because businesses deserve contacts that actually convert — not recycled spreadsheets sold ten times over."</p>
+        <p class="text-lime-400 font-semibold mt-4">— Aarav Mehta, Founder</p>
+        <div class="flex -space-x-3 mt-5">
+          <div class="w-10 h-10 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-white font-bold text-xs">AM</div>
+          <div class="w-10 h-10 rounded-full bg-blue-500 border-2 border-slate-900 flex items-center justify-center text-white font-bold text-xs">RK</div>
+          <div class="w-10 h-10 rounded-full bg-amber-500 border-2 border-slate-900 flex items-center justify-center text-white font-bold text-xs">SP</div>
         </div>
       </div>
-      <!-- Bottom Footer -->
-      <div class="border-t border-white/10 pt-8">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          <!-- Logo + App buttons -->
-          <div>
-            <div class="flex items-center gap-2 mb-4">
-              <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-brand-lime rounded-lg flex items-center justify-center text-white font-bold text-sm">L</div>
-              <span class="text-white font-extrabold text-sm">LEADFLOW</span>
-            </div>
-            <div class="flex gap-2">
-              <button class="px-3 py-2 bg-white/10 border border-white/10 rounded-lg text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-white/20 transition"><i class="fab fa-apple"></i> App Store</button>
-              <button class="px-3 py-2 bg-white/10 border border-white/10 rounded-lg text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-white/20 transition"><i class="fab fa-google-play"></i> Google Play</button>
-            </div>
-          </div>
-          <!-- Support -->
-          <div>
-            <h4 class="text-white font-bold text-sm mb-3">Support</h4>
-            <div class="space-y-2 text-sm text-gray-400">
-              <a href="#" class="hover:text-white transition">About Us</a><br/>
-              <a href="#" class="hover:text-white transition">Free Affiliate</a><br/>
-              <a href="#" class="hover:text-white transition">Blog</a><br/>
-              <a href="#" class="hover:text-white transition">Disclaimer</a>
-            </div>
-          </div>
-          <!-- Our Packages -->
-          <div>
-            <h4 class="text-white font-bold text-sm mb-3">Our Packages</h4>
-            <div class="space-y-2 text-sm text-gray-400">
-              <a href="#" class="hover:text-white transition">Pro</a><br/>
-              <a href="#" class="hover:text-white transition">Supreme</a><br/>
-              <a href="#" class="hover:text-white transition">Premium</a><br/>
-              <a href="#" class="hover:text-white transition">Premium Plus</a>
-            </div>
-          </div>
-          <!-- Quick Links -->
-          <div>
-            <h4 class="text-white font-bold text-sm mb-3">Quick Links</h4>
-            <div class="space-y-2 text-sm text-gray-400">
-              <a href="#leadPacks" class="hover:text-white transition">Lead Packs</a><br/>
-              <a href="#hero" class="hover:text-white transition">How It Works</a><br/>
-              <a href="#footerSection" class="hover:text-white transition">Contact</a><br/>
-              <a href="#" class="hover:text-white transition">FAQ</a>
-            </div>
-          </div>
-        </div>
-        <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-500">
-          <span>&copy; 2026 LeadFlow. All rights reserved.</span>
-          <div class="flex items-center gap-4">
-            <a href="#" class="hover:text-white transition">Contact us</a>
-            <a href="#" class="hover:text-white transition">Terms</a>
-            <a href="#" class="hover:text-white transition">Privacy Policy</a>
-          </div>
-        </div>
+      <div class="bg-white/5 border border-white/10 rounded-3xl p-7">
+        <h3 class="text-white font-bold text-lg mb-4">Contact Us</h3>
+        <form onsubmit="handleLandingContact(event)" class="space-y-3">
+          <input required placeholder="Name" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 text-sm" />
+          <input required type="email" placeholder="Email" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 text-sm" />
+          <input required placeholder="Phone Number" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 text-sm" />
+          <button type="submit" class="w-full py-3 rounded-xl text-white font-semibold" style="background:#3d6b5e;">Contact Us</button>
+        </form>
       </div>
     </div>
-  </section>
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 py-10 text-sm">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 bg-gradient-to-br from-emerald-400 to-lime-400 rounded-lg flex items-center justify-center text-white font-bold text-xs">L</div>
+          <span class="text-white font-extrabold text-sm">LEADFLOW</span>
+        </div>
+        <div class="flex gap-2">
+          <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-gray-300 text-xs"><i class="fab fa-google-play mr-1"></i>Google Play</span>
+        </div>
+        <div class="flex gap-2 mt-2">
+          <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-gray-300 text-xs"><i class="fab fa-apple mr-1"></i>App Store</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Support</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white">About</a></li>
+          <li><a href="#" class="hover:text-white">Free Affiliate</a></li>
+          <li><a href="#" class="hover:text-white">Blog</a></li>
+          <li><a href="#" class="hover:text-white">Disclaimer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Our Packages</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white">Pro</a></li>
+          <li><a href="#" class="hover:text-white">Supreme</a></li>
+          <li><a href="#" class="hover:text-white">Premium</a></li>
+          <li><a href="#" class="hover:text-white">Premium Plus</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Company</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#contact" class="hover:text-white">Contact us</a></li>
+          <li><a href="#" class="hover:text-white">Terms</a></li>
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto pt-6 text-center text-gray-500 text-xs">© 2026 LeadFlow. All rights reserved.</div>
+  </footer>
 </div>
 
-<!-- ════════════════════ AUTH SHELL ════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════ AUTH SHELL ═════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
 <div id="authShell" class="hidden min-h-screen relative overflow-hidden" style="background:#1a2332;">
-  <!-- Floating decorative teal bars -->
+
   <div class="pointer-events-none absolute inset-0 overflow-hidden">
     <div class="float-anim absolute" style="--r:-18deg; top:8%; left:6%; width:120px; height:14px; background:linear-gradient(90deg,#5eead4,#2dd4bf); border-radius:8px; opacity:.85;"></div>
     <div class="float-anim-d1 absolute" style="--r:24deg; top:18%; left:78%; width:180px; height:10px; background:linear-gradient(90deg,#2dd4bf,#5eead4); border-radius:8px; opacity:.7;"></div>
@@ -728,18 +463,18 @@ tailwind.config = {
     <div class="float-anim-d3 absolute" style="--r:14deg; top:74%; left:72%; width:150px; height:12px; background:linear-gradient(90deg,#5eead4,#2dd4bf); border-radius:8px; opacity:.8;"></div>
     <div class="float-anim absolute" style="--r:40deg; top:40%; left:88%; width:60px; height:10px; background:#2dd4bf; border-radius:8px; opacity:.5;"></div>
     <div class="float-anim-d1 absolute" style="--r:-22deg; top:88%; left:30%; width:200px; height:10px; background:linear-gradient(90deg,#2dd4bf,#5eead4); border-radius:8px; opacity:.55;"></div>
+    <div class="float-anim-d2 absolute" style="--r:8deg; top:30%; left:42%; width:70px; height:8px; background:#5eead4; border-radius:8px; opacity:.4;"></div>
   </div>
 
-  <!-- Navbar -->
   <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-40 glass-dark border border-white/10 rounded-full px-5 py-3 flex items-center gap-6 shadow-2xl w-[94%] max-w-5xl">
     <div class="flex items-center gap-2">
-      <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-brand-lime rounded-lg flex items-center justify-center text-white font-bold text-sm">L</div>
+      <div class="w-8 h-8 bg-gradient-to-br from-emerald-400 to-lime-400 rounded-lg flex items-center justify-center text-white font-bold text-sm">L</div>
       <span class="text-white font-extrabold text-sm tracking-wide">LEADFLOW</span>
     </div>
     <div class="hidden md:flex items-center gap-6 text-sm text-gray-300">
-      <a href="#" onclick="backToLanding();return false;" class="hover:text-white transition">Home</a>
-      <a href="#" class="hover:text-white transition">Packages</a>
-      <a href="#" class="hover:text-white transition">Contact us</a>
+      <a href="#" onclick="showShell('landing'); return false;" class="hover:text-white transition">Home</a>
+      <a href="#" onclick="showShell('landing'); return false;" class="hover:text-white transition">Packages</a>
+      <a href="#" onclick="showShell('landing'); return false;" class="hover:text-white transition">Contact us</a>
     </div>
     <div class="ml-auto flex items-center gap-2.5">
       <button onclick="showAuthPage('login')" class="px-4 py-2 bg-white text-slate-900 rounded-full text-sm font-semibold hover:bg-gray-100 transition">Log in</button>
@@ -747,7 +482,6 @@ tailwind.config = {
     </div>
   </nav>
 
-  <!-- Login Page -->
   <div id="loginPage" class="relative z-10 min-h-screen flex items-center justify-center px-4 pt-24 pb-12">
     <div class="bg-white rounded-[2rem] w-full max-w-[420px] p-8 shadow-2xl">
       <div class="flex items-start justify-between mb-6">
@@ -760,12 +494,12 @@ tailwind.config = {
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="text-sm font-medium text-slate-700">Enter your username or email address</label>
-          <input id="loginEmail" type="email" required placeholder="you@example.com" class="w-full mt-1.5 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500" />
+          <input id="loginEmail" type="email" required value="demo@leadflow.com" placeholder="you@example.com" class="w-full mt-1.5 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500" />
         </div>
         <div>
           <label class="text-sm font-medium text-slate-700">Enter your Password</label>
           <div class="relative mt-1.5">
-            <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500 pr-12" />
+            <input id="loginPassword" type="password" required value="demo123" placeholder="••••••••" class="w-full px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500 pr-12" />
             <button type="button" onclick="togglePw('loginPassword',this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"><i class="fas fa-eye"></i></button>
           </div>
         </div>
@@ -774,11 +508,10 @@ tailwind.config = {
         </div>
         <button type="submit" class="w-full py-3.5 rounded-xl text-white font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">Sign in</button>
       </form>
-      <p class="text-center text-xs text-slate-400 mt-5">Demo: <span class="font-semibold cursor-pointer" onclick="fillDemo()">demo@leadflow.com</span> / <span class="font-semibold">demo123</span></p>
+      <p class="text-center text-xs text-slate-400 mt-5">Demo: <span class="font-semibold">demo@leadflow.com</span> / <span class="font-semibold">demo123</span></p>
     </div>
   </div>
 
-  <!-- Register Page -->
   <div id="registerPage" class="hidden relative z-10 min-h-screen flex items-center justify-center px-4 pt-24 pb-12">
     <div class="bg-white rounded-[2rem] w-full max-w-[520px] p-8 shadow-2xl">
       <div class="flex items-start justify-between mb-6">
@@ -832,50 +565,69 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- ════════════════════ APP SHELL ════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════ APP SHELL (DASHBOARD) ═════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
 <div id="appShell" class="hidden min-h-screen bg-slate-50">
-  <!-- Mobile sidebar backdrop -->
+
   <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/50 z-30 lg:hidden" onclick="toggleSidebar()"></div>
-  <!-- Sidebar -->
+
   <aside id="sidebar" class="fixed top-0 left-0 h-screen w-64 z-40 -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col" style="background:#0f172a;">
     <div class="p-5 flex items-center gap-2 border-b border-white/5">
-      <div class="w-9 h-9 bg-gradient-to-br from-emerald-400 to-brand-lime rounded-lg flex items-center justify-center text-white font-bold">L</div>
+      <div class="w-9 h-9 bg-gradient-to-br from-emerald-400 to-lime-400 rounded-lg flex items-center justify-center text-white font-bold">L</div>
       <span class="text-white font-extrabold tracking-wide">LEADFLOW</span>
       <button onclick="toggleSidebar()" class="ml-auto lg:hidden text-gray-400"><i class="fas fa-times"></i></button>
     </div>
+
     <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1" id="sidebarNav">
-      <button onclick="navigate('dashboard')" data-page="dashboard" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium"><i class="fas fa-chart-pie w-5 text-center"></i> Dashboard</button>
-      <button onclick="navigate('browse')" data-page="browse" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium"><i class="fas fa-compass w-5 text-center"></i> Browse Leads</button>
-      <button onclick="navigate('orders')" data-page="orders" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium"><i class="fas fa-bag-shopping w-5 text-center"></i> My Orders</button>
-      <button onclick="navigate('downloads')" data-page="downloads" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium"><i class="fas fa-download w-5 text-center"></i> Downloads</button>
-      <button onclick="navigate('favorites')" data-page="favorites" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium"><i class="fas fa-heart w-5 text-center"></i> Favorites <span id="favBadge" class="ml-auto bg-brand-lime text-brand-dark text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span></button>
-      <button onclick="navigate('wallet')" data-page="wallet" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium"><i class="fas fa-wallet w-5 text-center"></i> Wallet</button>
-      <button onclick="navigate('support')" data-page="support" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium"><i class="fas fa-headset w-5 text-center"></i> Support</button>
+      <button onclick="navigate('dashboard')" data-page="dashboard" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium">
+        <i class="fas fa-chart-pie w-5 text-center"></i> Dashboard
+      </button>
+      <button onclick="navigate('browse')" data-page="browse" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium">
+        <i class="fas fa-compass w-5 text-center"></i> Browse Leads
+      </button>
+      <button onclick="navigate('orders')" data-page="orders" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium">
+        <i class="fas fa-bag-shopping w-5 text-center"></i> My Orders
+      </button>
+      <button onclick="navigate('downloads')" data-page="downloads" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium">
+        <i class="fas fa-download w-5 text-center"></i> Downloads
+      </button>
+      <button onclick="navigate('favorites')" data-page="favorites" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium">
+        <i class="fas fa-heart w-5 text-center"></i> Favorites
+        <span id="favBadge" class="ml-auto bg-lime-400 text-slate-900 text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
+      </button>
+      <button onclick="navigate('wallet')" data-page="wallet" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium">
+        <i class="fas fa-wallet w-5 text-center"></i> Wallet
+      </button>
+      <button onclick="navigate('support')" data-page="support" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-r-xl text-gray-300 hover:bg-white/5 transition text-sm font-medium">
+        <i class="fas fa-headset w-5 text-center"></i> Support
+      </button>
     </nav>
-    <!-- Mobile App Promo -->
-    <div class="mx-3 mb-3 rounded-2xl p-4 text-brand-dark" style="background:linear-gradient(135deg,#c5e86c,#a3d900);">
+
+    <div class="mx-3 mb-3 rounded-2xl p-4 text-slate-900" style="background:linear-gradient(135deg,#c5e86c,#a3d900);">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wide"><i class="fas fa-mobile-screen"></i> Mobile App</div>
       <p class="text-sm font-semibold mt-1.5 leading-snug">Download the LeadFlow app for instant lead access on the go.</p>
       <div class="flex gap-2 mt-3">
-        <button class="flex-1 bg-brand-dark text-white text-xs font-semibold py-2 rounded-lg flex items-center justify-center gap-1"><i class="fab fa-apple"></i> iOS</button>
-        <button class="flex-1 bg-brand-dark text-white text-xs font-semibold py-2 rounded-lg flex items-center justify-center gap-1"><i class="fab fa-google-play"></i> Android</button>
+        <button class="flex-1 bg-slate-900 text-white text-xs font-semibold py-2 rounded-lg flex items-center justify-center gap-1"><i class="fab fa-apple"></i> iOS</button>
+        <button class="flex-1 bg-slate-900 text-white text-xs font-semibold py-2 rounded-lg flex items-center justify-center gap-1"><i class="fab fa-google-play"></i> Android</button>
       </div>
     </div>
-    <!-- User profile + logout -->
+
     <div class="mx-3 mb-4 bg-white/5 rounded-2xl p-3 border border-white/5">
       <div class="flex items-center gap-3">
-        <div id="userAvatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-brand-lime flex items-center justify-center text-white font-bold text-sm">U</div>
+        <div id="userAvatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-lime-400 flex items-center justify-center text-white font-bold text-sm">U</div>
         <div class="flex-1 min-w-0">
           <div id="userName" class="text-white text-sm font-semibold truncate">User</div>
           <div id="userEmail" class="text-gray-400 text-xs truncate">user@email.com</div>
         </div>
       </div>
-      <button onclick="logout()" class="mt-3 w-full py-2 bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-400 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2"><i class="fas fa-right-from-bracket"></i> Logout</button>
+      <button onclick="logout()" class="mt-3 w-full py-2 bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-400 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2">
+        <i class="fas fa-right-from-bracket"></i> Logout
+      </button>
     </div>
   </aside>
-  <!-- Main wrapper -->
+
   <div class="lg:ml-64">
-    <!-- Header -->
     <header class="sticky top-0 z-20 glass-light border-b border-slate-200 px-5 py-4 flex items-center gap-4">
       <button onclick="toggleSidebar()" class="lg:hidden text-slate-700 text-xl"><i class="fas fa-bars"></i></button>
       <div class="flex-1">
@@ -883,33 +635,41 @@ tailwind.config = {
         <p id="pageSubtitle" class="text-sm text-slate-500">Welcome back, here's your overview</p>
       </div>
       <button onclick="navigate('wallet')" class="hidden sm:flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-xl text-sm font-semibold hover:bg-slate-800 transition">
-        <i class="fas fa-wallet text-brand-lime"></i><span>Rs.</span><span id="headerBalance">0</span>
+        <i class="fas fa-wallet text-lime-400"></i>
+        <span>Rs.</span><span id="headerBalance">0</span>
       </button>
       <button onclick="toast('You have 3 new notifications','info')" class="relative w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition">
-        <i class="fas fa-bell"></i><span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+        <i class="fas fa-bell"></i>
+        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
       </button>
     </header>
-    <!-- Main content -->
+
     <main id="mainContent" class="p-5 md:p-7">
-      <!-- ─────── DASHBOARD ─────── -->
+
+      <!-- DASHBOARD -->
       <section id="page-dashboard" class="fade-in space-y-6">
         <div class="rounded-2xl p-7 text-white relative overflow-hidden" style="background:linear-gradient(120deg,#0f172a,#1a4d2e 70%,#3d6b5e);">
-          <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-brand-lime/10"></div>
+          <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-lime-400/10"></div>
           <div class="absolute right-20 bottom-0 w-32 h-32 rounded-full bg-emerald-400/10"></div>
           <div class="relative z-10">
             <h2 class="text-2xl md:text-3xl font-extrabold">Welcome! <span id="welcomeName">User</span> 👋</h2>
             <p class="text-gray-300 mt-1.5 max-w-lg">Track your lead purchases, download CSVs, and manage your wallet — all in one place.</p>
             <div class="flex gap-3 mt-5">
-              <button onclick="navigate('browse')" class="px-5 py-2.5 bg-brand-lime text-brand-dark rounded-xl text-sm font-bold hover:bg-lime-300 transition">Browse Leads</button>
+              <button onclick="navigate('browse')" class="px-5 py-2.5 bg-lime-400 text-slate-900 rounded-xl text-sm font-bold hover:bg-lime-300 transition">Browse Leads</button>
               <button onclick="openAddFundsModal()" class="px-5 py-2.5 bg-white/10 border border-white/20 text-white rounded-xl text-sm font-semibold hover:bg-white/20 transition">Add Funds</button>
             </div>
           </div>
         </div>
+
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="statsRow"></div>
+
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
           <div class="xl:col-span-2 bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
             <div class="flex items-center justify-between mb-5">
-              <div><h3 class="font-bold text-slate-900">Lead Purchase Activity</h3><p class="text-xs text-slate-500">Daily leads purchased over time</p></div>
+              <div>
+                <h3 class="font-bold text-slate-900">Lead Purchase Activity</h3>
+                <p class="text-xs text-slate-500">Daily leads purchased over time</p>
+              </div>
               <div class="flex bg-slate-100 rounded-lg p-1 text-xs font-semibold">
                 <button onclick="updateChartRange(7)" id="range7" class="px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm">7D</button>
                 <button onclick="updateChartRange(30)" id="range30" class="px-3 py-1.5 rounded-md text-slate-500">30D</button>
@@ -926,37 +686,53 @@ tailwind.config = {
             <div id="recentOrders" class="space-y-3"></div>
           </div>
         </div>
+
         <div>
           <h3 class="font-bold text-slate-900 mb-3">Quick Actions</h3>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <button onclick="navigate('browse')" class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover text-left"><div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg mb-3"><i class="fas fa-cart-shopping"></i></div><div class="font-semibold text-slate-900 text-sm">Buy Leads</div><div class="text-xs text-slate-500 mt-0.5">Browse packages</div></button>
-            <button onclick="navigate('downloads')" class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover text-left"><div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg mb-3"><i class="fas fa-file-csv"></i></div><div class="font-semibold text-slate-900 text-sm">Download CSV</div><div class="text-xs text-slate-500 mt-0.5">Get your leads</div></button>
-            <button onclick="openAddFundsModal()" class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover text-left"><div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-3"><i class="fas fa-plus-circle"></i></div><div class="font-semibold text-slate-900 text-sm">Add Funds</div><div class="text-xs text-slate-500 mt-0.5">Top up wallet</div></button>
-            <button onclick="navigate('support')" class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover text-left"><div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg mb-3"><i class="fas fa-ticket"></i></div><div class="font-semibold text-slate-900 text-sm">Raise Ticket</div><div class="text-xs text-slate-500 mt-0.5">Get support</div></button>
+            <button onclick="navigate('browse')" class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover text-left">
+              <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg mb-3"><i class="fas fa-cart-shopping"></i></div>
+              <div class="font-semibold text-slate-900 text-sm">Buy Leads</div>
+              <div class="text-xs text-slate-500 mt-0.5">Browse packages</div>
+            </button>
+            <button onclick="navigate('downloads')" class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover text-left">
+              <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg mb-3"><i class="fas fa-file-csv"></i></div>
+              <div class="font-semibold text-slate-900 text-sm">Download CSV</div>
+              <div class="text-xs text-slate-500 mt-0.5">Get your leads</div>
+            </button>
+            <button onclick="openAddFundsModal()" class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover text-left">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-3"><i class="fas fa-plus-circle"></i></div>
+              <div class="font-semibold text-slate-900 text-sm">Add Funds</div>
+              <div class="text-xs text-slate-500 mt-0.5">Top up wallet</div>
+            </button>
+            <button onclick="navigate('support')" class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover text-left">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg mb-3"><i class="fas fa-ticket"></i></div>
+              <div class="font-semibold text-slate-900 text-sm">Raise Ticket</div>
+              <div class="text-xs text-slate-500 mt-0.5">Get support</div>
+            </button>
           </div>
         </div>
-        <div><h3 class="font-bold text-slate-900 mb-3">Leads by Platform</h3><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" id="platformMiniGrid"></div></div>
+
+        <div>
+          <h3 class="font-bold text-slate-900 mb-3">Leads by Platform</h3>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4" id="platformMiniGrid"></div>
+        </div>
       </section>
 
-      <!-- ─────── BROWSE LEADS ─────── -->
+      <!-- BROWSE LEADS -->
       <section id="page-browse" class="hidden fade-in">
         <div id="browsePlatforms">
-          <div class="flex items-center gap-4 mb-6">
-            <button onclick="showBrowseView('social')" id="browseViewSocial" class="px-5 py-2.5 bg-brand-dark text-white rounded-full text-sm font-bold flex items-center gap-2 transition">Social Platforms <span class="bg-brand-lime text-brand-dark text-xs font-bold px-2 py-0.5 rounded-full">5</span></button>
-            <button onclick="showBrowseView('practice')" id="browseViewPractice" class="px-5 py-2.5 bg-slate-200 text-slate-700 rounded-full text-sm font-bold flex items-center gap-2 transition hover:bg-slate-300">Practice Leads <span class="bg-slate-400 text-white text-xs font-bold px-2 py-0.5 rounded-full">3</span></button>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Browse Leads</h2>
+              <p class="text-slate-500">Pick a platform or try practice leads, filtered by audience.</p>
+            </div>
+            <div class="flex bg-slate-100 rounded-full p-1 w-fit">
+              <button onclick="setBrowseCategory('platforms')" id="browseCatPlatforms" class="px-4 py-2 rounded-full text-sm font-semibold transition bg-slate-900 text-white">Social Platforms <span class="ml-1 opacity-70">(5)</span></button>
+              <button onclick="setBrowseCategory('practice')" id="browseCatPractice" class="px-4 py-2 rounded-full text-sm font-semibold transition text-slate-600">Practice Leads <span class="ml-1 opacity-70">(4)</span></button>
+            </div>
           </div>
-          <h2 class="text-2xl font-extrabold text-slate-900 mb-1">What Leads You Need Today?</h2>
-          <p class="text-slate-500 mb-6">Pick a platform to explore lead packages filtered by audience.</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="platformGrid"></div>
-        </div>
-        <div id="browsePractice" class="hidden">
-          <div class="flex items-center gap-4 mb-6">
-            <button onclick="showBrowseView('social')" id="browseViewSocial2" class="px-5 py-2.5 bg-slate-200 text-slate-700 rounded-full text-sm font-bold flex items-center gap-2 transition hover:bg-slate-300">Social Platforms <span class="bg-slate-400 text-white text-xs font-bold px-2 py-0.5 rounded-full">5</span></button>
-            <button onclick="showBrowseView('practice')" id="browseViewPractice2" class="px-5 py-2.5 bg-brand-dark text-white rounded-full text-sm font-bold flex items-center gap-2 transition">Practice Leads <span class="bg-brand-lime text-brand-dark text-xs font-bold px-2 py-0.5 rounded-full">3</span></button>
-          </div>
-          <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Practice Leads</h2>
-          <p class="text-slate-500 mb-6">Lower-cost leads for testing and learning purposes. Perfect for campaign practice.</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="practiceGrid"></div>
+          <div id="platformGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
         <div id="browsePackages" class="hidden">
           <button onclick="showBrowsePlatforms()" class="mb-5 flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:underline"><i class="fas fa-arrow-left"></i> Back to Platforms</button>
@@ -966,19 +742,33 @@ tailwind.config = {
         </div>
       </section>
 
-      <!-- ─────── MY ORDERS ─────── -->
+      <!-- MY ORDERS -->
       <section id="page-orders" class="hidden fade-in">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <select id="orderFilter" onchange="renderOrders()" class="px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-medium">
-            <option value="all">All Orders</option><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="Processing">Processing</option>
-          </select>
+          <div class="flex items-center gap-3">
+            <select id="orderFilter" onchange="renderOrders()" class="px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-medium">
+              <option value="all">All Orders</option>
+              <option value="Completed">Completed</option>
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+            </select>
+          </div>
           <button onclick="navigate('downloads')" class="px-4 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2"><i class="fas fa-download"></i> Download Center</button>
         </div>
         <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
               <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wide">
-                <tr><th class="text-left px-5 py-3.5 font-semibold">Order ID</th><th class="text-left px-5 py-3.5 font-semibold">Package</th><th class="text-left px-5 py-3.5 font-semibold">Platform</th><th class="text-left px-5 py-3.5 font-semibold">Leads</th><th class="text-left px-5 py-3.5 font-semibold">Amount</th><th class="text-left px-5 py-3.5 font-semibold">Date</th><th class="text-left px-5 py-3.5 font-semibold">Status</th><th class="text-left px-5 py-3.5 font-semibold">Action</th></tr>
+                <tr>
+                  <th class="text-left px-5 py-3.5 font-semibold">Order ID</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Package</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Platform</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Leads</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Amount</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Date</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Status</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Action</th>
+                </tr>
               </thead>
               <tbody id="ordersBody"></tbody>
             </table>
@@ -987,13 +777,21 @@ tailwind.config = {
         </div>
       </section>
 
-      <!-- ─────── DOWNLOADS ─────── -->
+      <!-- DOWNLOADS -->
       <section id="page-downloads" class="hidden fade-in">
         <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
               <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wide">
-                <tr><th class="text-left px-5 py-3.5 font-semibold">Order ID</th><th class="text-left px-5 py-3.5 font-semibold">Package Name</th><th class="text-left px-5 py-3.5 font-semibold">Platform</th><th class="text-left px-5 py-3.5 font-semibold">Leads Count</th><th class="text-left px-5 py-3.5 font-semibold">Purchased On</th><th class="text-left px-5 py-3.5 font-semibold">Action</th></tr>
+                <tr>
+                  <th class="text-left px-5 py-3.5 font-semibold">Order ID</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Package Name</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Platform</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Leads Count</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Purchased On</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Status</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Action</th>
+                </tr>
               </thead>
               <tbody id="downloadsBody"></tbody>
             </table>
@@ -1001,21 +799,21 @@ tailwind.config = {
         </div>
       </section>
 
-      <!-- ─────── FAVORITES ─────── -->
+      <!-- FAVORITES -->
       <section id="page-favorites" class="hidden fade-in">
         <div id="favoritesContent"></div>
       </section>
 
-      <!-- ─────── WALLET ─────── -->
+      <!-- WALLET -->
       <section id="page-wallet" class="hidden fade-in space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 rounded-2xl p-7 text-white relative overflow-hidden" style="background:linear-gradient(120deg,#0f172a,#1a4d2e 60%,#3d6b5e);">
-            <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-brand-lime/10"></div>
+            <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-lime-400/10"></div>
             <div class="relative z-10">
               <p class="text-gray-300 text-sm">Wallet Balance</p>
               <h2 class="text-4xl font-extrabold mt-1">Rs.<span id="walletBalance">0</span></h2>
               <div class="flex gap-3 mt-5">
-                <button onclick="openAddFundsModal()" class="px-5 py-2.5 bg-brand-lime text-brand-dark rounded-xl text-sm font-bold hover:bg-lime-300 transition">Add Funds</button>
+                <button onclick="openAddFundsModal()" class="px-5 py-2.5 bg-lime-400 text-slate-900 rounded-xl text-sm font-bold hover:bg-lime-300 transition">Add Funds</button>
                 <button onclick="toast('Withdrawal request initiated','success')" class="px-5 py-2.5 bg-white/10 border border-white/20 text-white rounded-xl text-sm font-semibold hover:bg-white/20 transition">Withdraw</button>
               </div>
             </div>
@@ -1035,7 +833,13 @@ tailwind.config = {
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
               <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wide">
-                <tr><th class="text-left px-5 py-3.5 font-semibold">Date</th><th class="text-left px-5 py-3.5 font-semibold">Description</th><th class="text-left px-5 py-3.5 font-semibold">Type</th><th class="text-left px-5 py-3.5 font-semibold">Amount</th><th class="text-left px-5 py-3.5 font-semibold">Balance</th></tr>
+                <tr>
+                  <th class="text-left px-5 py-3.5 font-semibold">Date</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Description</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Type</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Amount</th>
+                  <th class="text-left px-5 py-3.5 font-semibold">Balance</th>
+                </tr>
               </thead>
               <tbody id="transactionsBody"></tbody>
             </table>
@@ -1043,24 +847,42 @@ tailwind.config = {
         </div>
       </section>
 
-      <!-- ─────── SUPPORT ─────── -->
+      <!-- SUPPORT -->
       <section id="page-support" class="hidden fade-in">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="space-y-6">
             <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
               <h3 class="font-bold text-slate-900 mb-4">Create a Ticket</h3>
               <form onsubmit="submitTicket(event)" class="space-y-4">
-                <div><label class="text-sm font-medium text-slate-700">Subject</label><input id="ticketSubject" type="text" required placeholder="Briefly describe the issue" class="w-full mt-1.5 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500" /></div>
-                <div><label class="text-sm font-medium text-slate-700">Category</label><select id="ticketCategory" required class="w-full mt-1.5 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500"><option value="">Select Category</option><option>Order Issue</option><option>Payment Issue</option><option>Lead Quality</option><option>Account Issue</option><option>Other</option></select></div>
-                <div><label class="text-sm font-medium text-slate-700">Message</label><textarea id="ticketMessage" required rows="4" placeholder="Explain in detail..." class="w-full mt-1.5 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500 resize-none"></textarea></div>
+                <div>
+                  <label class="text-sm font-medium text-slate-700">Subject</label>
+                  <input id="ticketSubject" type="text" required placeholder="Briefly describe the issue" class="w-full mt-1.5 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="text-sm font-medium text-slate-700">Category</label>
+                  <select id="ticketCategory" required class="w-full mt-1.5 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500">
+                    <option value="">Select Category</option>
+                    <option>Order Issue</option><option>Payment Issue</option><option>Lead Quality</option><option>Account Issue</option><option>Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-sm font-medium text-slate-700">Message</label>
+                  <textarea id="ticketMessage" required rows="4" placeholder="Explain in detail..." class="w-full mt-1.5 px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500 resize-none"></textarea>
+                </div>
                 <button type="submit" class="w-full py-3 rounded-xl text-white font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">Submit Ticket</button>
               </form>
             </div>
             <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
               <h3 class="font-bold text-slate-900 mb-4">Contact Info</h3>
               <div class="space-y-3">
-                <a href="#" class="flex items-center gap-3 p-3 bg-green-50 rounded-xl hover:bg-green-100 transition"><div class="w-10 h-10 rounded-lg bg-green-500 text-white flex items-center justify-center"><i class="fab fa-whatsapp"></i></div><div><div class="text-sm font-semibold text-slate-900">WhatsApp</div><div class="text-xs text-slate-500">+91 98765 43210</div></div></a>
-                <a href="#" class="flex items-center gap-3 p-3 bg-blue-50 rounded-xl hover:bg-blue-100 transition"><div class="w-10 h-10 rounded-lg bg-blue-500 text-white flex items-center justify-center"><i class="fas fa-envelope"></i></div><div><div class="text-sm font-semibold text-slate-900">Email</div><div class="text-xs text-slate-500">support@leadflow.com</div></div></a>
+                <a href="#" class="flex items-center gap-3 p-3 bg-green-50 rounded-xl hover:bg-green-100 transition">
+                  <div class="w-10 h-10 rounded-lg bg-green-500 text-white flex items-center justify-center"><i class="fab fa-whatsapp"></i></div>
+                  <div><div class="text-sm font-semibold text-slate-900">WhatsApp</div><div class="text-xs text-slate-500">+91 98765 43210</div></div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 bg-blue-50 rounded-xl hover:bg-blue-100 transition">
+                  <div class="w-10 h-10 rounded-lg bg-blue-500 text-white flex items-center justify-center"><i class="fas fa-envelope"></i></div>
+                  <div><div class="text-sm font-semibold text-slate-900">Email</div><div class="text-xs text-slate-500">support@leadflow.com</div></div>
+                </a>
               </div>
             </div>
           </div>
@@ -1070,18 +892,22 @@ tailwind.config = {
           </div>
         </div>
       </section>
+
     </main>
   </div>
 </div>
 
-<!-- ════════════════════ BUY MODAL ════════════════════ -->
+<!-- BUY MODAL -->
 <div id="buyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(15,23,42,0.55); backdrop-filter:blur(6px);">
-  <div class="bg-white rounded-[2rem] w-full max-w-md p-7 modal-enter shadow-2xl">
+  <div class="bg-white rounded-[2rem] w-full max-w-md p-7 modal-enter shadow-2xl max-h-[90vh] overflow-y-auto">
     <div class="flex items-start justify-between mb-5">
-      <div><h3 class="text-xl font-extrabold text-slate-900">Confirm Order</h3><p class="text-sm text-slate-500">Review your package details</p></div>
+      <div>
+        <h3 class="text-xl font-extrabold text-slate-900">Confirm Order</h3>
+        <p class="text-sm text-slate-500">Choose quantity and review your total</p>
+      </div>
       <button onclick="closeBuyModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-lg"></i></button>
     </div>
-    <div id="buyModalBody" class="space-y-3"></div>
+    <div id="buyModalBody" class="space-y-4"></div>
     <div class="mt-5 p-4 bg-slate-50 rounded-xl flex items-center justify-between">
       <span class="text-sm text-slate-600">Wallet Balance</span>
       <span class="font-bold text-slate-900">Rs.<span id="buyModalBalance">0</span></span>
@@ -1090,11 +916,14 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- ════════════════════ ADD FUNDS MODAL ════════════════════ -->
+<!-- ADD FUNDS MODAL -->
 <div id="addFundsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(15,23,42,0.55); backdrop-filter:blur(6px);">
   <div class="bg-white rounded-[2rem] w-full max-w-md p-7 modal-enter shadow-2xl">
     <div class="flex items-start justify-between mb-5">
-      <div><h3 class="text-xl font-extrabold text-slate-900">Add Funds</h3><p class="text-sm text-slate-500">Top up your wallet instantly</p></div>
+      <div>
+        <h3 class="text-xl font-extrabold text-slate-900">Add Funds</h3>
+        <p class="text-sm text-slate-500">Top up your wallet instantly</p>
+      </div>
       <button onclick="closeAddFundsModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times text-lg"></i></button>
     </div>
     <div class="space-y-4">
@@ -1110,10 +939,28 @@ tailwind.config = {
       </div>
       <div>
         <label class="text-sm font-medium text-slate-700">Payment Method</label>
-        <div class="grid grid-cols-3 gap-2 mt-1.5">
-          <label class="cursor-pointer"><input type="radio" name="pm" value="UPI" class="peer hidden" checked><div class="p-3 border-2 border-slate-200 rounded-xl text-center peer-checked:border-emerald-500 peer-checked:bg-emerald-50 transition"><i class="fas fa-mobile-screen text-emerald-600 text-lg"></i><div class="text-xs font-semibold mt-1">UPI</div></div></label>
-          <label class="cursor-pointer"><input type="radio" name="pm" value="Card" class="peer hidden"><div class="p-3 border-2 border-slate-200 rounded-xl text-center peer-checked:border-emerald-500 peer-checked:bg-emerald-50 transition"><i class="fas fa-credit-card text-blue-600 text-lg"></i><div class="text-xs font-semibold mt-1">Card</div></div></label>
-          <label class="cursor-pointer"><input type="radio" name="pm" value="Wallet" class="peer hidden"><div class="p-3 border-2 border-slate-200 rounded-xl text-center peer-checked:border-emerald-500 peer-checked:bg-emerald-50 transition"><i class="fas fa-wallet text-amber-600 text-lg"></i><div class="text-xs font-semibold mt-1">Wallet</div></div></label>
+        <div class="grid grid-cols-3 gap-2 mt-1.5" id="paymentMethods">
+          <label class="cursor-pointer">
+            <input type="radio" name="pm" value="UPI" class="peer hidden" checked>
+            <div class="p-3 border-2 border-slate-200 rounded-xl text-center peer-checked:border-emerald-500 peer-checked:bg-emerald-50 transition">
+              <i class="fas fa-mobile-screen text-emerald-600 text-lg"></i>
+              <div class="text-xs font-semibold mt-1">UPI</div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="pm" value="Card" class="peer hidden">
+            <div class="p-3 border-2 border-slate-200 rounded-xl text-center peer-checked:border-emerald-500 peer-checked:bg-emerald-50 transition">
+              <i class="fas fa-credit-card text-blue-600 text-lg"></i>
+              <div class="text-xs font-semibold mt-1">Card</div>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="pm" value="Wallet" class="peer hidden">
+            <div class="p-3 border-2 border-slate-200 rounded-xl text-center peer-checked:border-emerald-500 peer-checked:bg-emerald-50 transition">
+              <i class="fas fa-wallet text-amber-600 text-lg"></i>
+              <div class="text-xs font-semibold mt-1">Wallet</div>
+            </div>
+          </label>
         </div>
       </div>
       <button onclick="confirmAddFunds()" class="w-full py-3.5 rounded-xl text-white font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">Pay Now</button>
@@ -1121,67 +968,54 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- ════════════════════ TOAST CONTAINER ════════════════════ -->
 <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] space-y-2.5"></div>
 
 <script>
+/* ═══════════════ SHELL SWITCHING ═══════════════ */
+function showShell(which) {
+  document.getElementById('landingShell').classList.toggle('hidden', which!=='landing');
+  document.getElementById('authShell').classList.toggle('hidden', which!=='auth');
+  document.getElementById('appShell').classList.toggle('hidden', which!=='app');
+  window.scrollTo(0,0);
+}
+
 /* ═══════════════ STATE MANAGEMENT ═══════════════ */
 const STORAGE_KEY = 'leadflow_state_v2';
 let state = loadState();
 let currentPackageId = null;
 let currentPlatformId = null;
 let currentAudience = 'All';
-let currentQuantity = 50;
-let currentBrowseView = 'social';
+let currentBrowseCategory = 'platforms';
+let currentBuyQty = 50;
 let orderPage = 1;
 const ORDERS_PER_PAGE = 10;
 let activityChart = null;
 let chartRange = 7;
 
-/* ═══════════════ PRICING CONFIG ═══════════════ */
-const PLATFORM_PRICING = {
-  p1: 20,  // Instagram ₹20/lead
-  p2: 18,  // Facebook ₹18/lead
-  p3: 22,  // YouTube ₹22/lead
-  p4: 35,  // LinkedIn ₹35/lead
-  p5: 15,  // Snapchat ₹15/lead
-};
-const PRACTICE_PRICING = {
-  pr1: 3,  // Girls Only ₹3/lead
-  pr2: 2,  // Boys Only ₹2/lead
-  pr3: 2,  // 70% Girls 30% Boys ₹2/lead
-  pr4: 2,  // Mixed ₹2/lead
-};
-const QUANTITY_TIERS = [50, 100, 250];
-const AUDIENCES = ['Housewife','Working Pro','Students','Business Owners','Job Seekers'];
-
-function calcPrice(platformId, quantity, isPractice) {
-  const rate = isPractice ? PRACTICE_PRICING[platformId] : PLATFORM_PRICING[platformId];
-  return rate * quantity;
-}
-
 function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) { try { return JSON.parse(saved); } catch(e){} }
+  if (saved) return JSON.parse(saved);
   return seedState();
 }
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
 function seedState() {
+  // 5 social platforms with per-lead pricing (Part 5)
   const platforms = [
-    { id:'p1', name:'Instagram', icon:'fab fa-instagram', gradient:'from-pink-500 to-rose-500', color:'#E1306C', desc:'High-intent leads from DMs, Stories & Reels. Filtered by age, gender & location.', audiences:['Housewife','Working Pro','Students'], leads:12450, rate:20 },
-    { id:'p2', name:'Facebook', icon:'fab fa-facebook-f', gradient:'from-blue-600 to-blue-800', color:'#1877F2', desc:'Targeted leads from Groups, Ads & Marketplace ready for outreach.', audiences:['Housewife','Business Owners','Job Seekers'], leads:9870, rate:18 },
-    { id:'p3', name:'YouTube', icon:'fab fa-youtube', gradient:'from-red-500 to-red-700', color:'#FF0000', desc:'Engaged subscribers & commenters from your niche with high conversion.', audiences:['Students','Working Pro'], leads:7320, rate:22 },
-    { id:'p4', name:'LinkedIn', icon:'fab fa-linkedin-in', gradient:'from-sky-500 to-blue-700', color:'#0A66C2', desc:'B2B professionals & decision makers perfect for high-ticket offers.', audiences:['Working Pro','Business Owners','Job Seekers'], leads:5640, rate:35 },
-    { id:'p5', name:'Snapchat', icon:'fab fa-snapchat-ghost', gradient:'from-yellow-400 to-amber-500', color:'#FFFC00', desc:'Gen-Z audience, quick responders for trendy products & courses.', audiences:['Students'], leads:3210, rate:15 },
+    { id:'p1', name:'Instagram', icon:'fab fa-instagram', gradient:'from-pink-500 to-rose-500', desc:'High-intent leads from DMs, Stories & Reels. Filtered by age, gender & location.', audiences:['Housewife','Working Pro','Students'], leads:12450, pricePerLead:20 },
+    { id:'p2', name:'Facebook', icon:'fab fa-facebook-f', gradient:'from-blue-600 to-blue-800', desc:'Targeted leads from Groups, Ads & Marketplace ready for outreach.', audiences:['Housewife','Business Owners','Job Seekers'], leads:9870, pricePerLead:18 },
+    { id:'p3', name:'Snapchat', icon:'fab fa-snapchat-ghost', gradient:'from-yellow-400 to-amber-500', desc:'Gen-Z audience, quick responders for trendy products & courses.', audiences:['Students'], leads:3210, pricePerLead:15 },
+    { id:'p4', name:'LinkedIn', icon:'fab fa-linkedin-in', gradient:'from-sky-500 to-blue-700', desc:'B2B professionals & decision makers perfect for high-ticket offers.', audiences:['Working Pro','Business Owners','Job Seekers'], leads:5640, pricePerLead:35 },
+    { id:'p5', name:'YouTube', icon:'fab fa-youtube', gradient:'from-red-500 to-red-700', desc:'Engaged subscribers & commenters from your niche with high conversion.', audiences:['Students','Working Pro'], leads:7320, pricePerLead:22 },
   ];
-  const practiceTypes = [
-    { id:'pr1', name:'Girls Only', icon:'fas fa-female', desc:'100% Female leads. Best for beauty, fashion, and women-focused offers.', composition:'100% Female', rate:3 },
-    { id:'pr2', name:'Boys Only', icon:'fas fa-male', desc:'100% Male leads. Ideal for tech, finance, and gaming offers.', composition:'100% Male', rate:2 },
-    { id:'pr3', name:'70% Girls 30% Boys', icon:'fas fa-venus-mars', desc:'Majority female leads with male mix. Balanced for general campaigns.', composition:'70% Female, 30% Male', rate:2 },
-    { id:'pr4', name:'Mixed Audience', icon:'fas fa-users', desc:'Perfectly balanced 50% Female, 50% Male mix for broad audience testing.', composition:'50% Female, 50% Male', rate:2 },
-  ];
+
+  // Practice Leads category (Part 6) — treated as a virtual "platform"
+  const practicePlatform = { id:'practice', name:'Practice Leads', icon:'fas fa-graduation-cap', gradient:'from-violet-500 to-fuchsia-600', desc:'Lower-cost leads for testing and learning. Great for trying new pitches before scaling up.', audiences:['All'], leads:1500, pricePerLead:0, isPractice:true };
+
   const tagsPool = [['Verified','Premium'],['Hot','Verified'],['New','Premium'],['Verified','Trending'],['Hot','Premium']];
+
+  // Package "templates" — one per platform+audience combo (Social) and one per practice type.
+  // Actual price/leads count are computed dynamically at buy-time from pricePerLead * quantity.
   const packages = [];
   let pid = 1;
   platforms.forEach(pl => {
@@ -1189,47 +1023,43 @@ function seedState() {
       packages.push({
         id:'pk'+pid,
         platformId:pl.id,
-        name:`${pl.name} ${aud}`,
+        name:`${pl.name} — ${aud} Leads`,
         audience:aud,
-        deliveryTime:'24-48 hours',
-        tags: tagsPool[(pid)%tagsPool.length],
-        isPractice: false,
+        pricePerLead:pl.pricePerLead,
+        deliveryTime:'24 hours',
+        tags: tagsPool[pid%tagsPool.length],
       });
       pid++;
     });
   });
-  practiceTypes.forEach(pt => {
-    packages.push({
-      id:'pk'+pid,
-      platformId:pt.id,
-      name:`Practice: ${pt.name}`,
-      audience:'All',
-      deliveryTime:'24 hours',
-      tags:['Practice','Budget'],
-      isPractice: true,
-    });
-    pid++;
-  });
+
+  const practicePackages = [
+    { id:'prac1', platformId:'practice', name:'Girls Only', audience:'All', pricePerLead:3, deliveryTime:'12 hours', tags:['Practice'], composition:'100% Female' },
+    { id:'prac2', platformId:'practice', name:'Boys Only', audience:'All', pricePerLead:2, deliveryTime:'12 hours', tags:['Practice'], composition:'100% Male' },
+    { id:'prac3', platformId:'practice', name:'70% Girls / 30% Boys', audience:'All', pricePerLead:2, deliveryTime:'12 hours', tags:['Practice'], composition:'70% Female, 30% Male' },
+    { id:'prac4', platformId:'practice', name:'Mixed', audience:'All', pricePerLead:2, deliveryTime:'12 hours', tags:['Practice'], composition:'50% Female, 50% Male' },
+  ];
+
   const faqs = [
     { q:'What happens after I buy?', a:'You get instant access to your dashboard with CSV download option and lifetime access to purchased leads.' },
     { q:'Can I get sample leads before purchasing?', a:'Yes, we offer a sample pack of 10 leads for first-time users at a nominal cost.' },
     { q:'What makes these different from cold calling data?', a:'Our leads are sourced from active social platforms where users have shown intent, filtered by niche and demographics.' },
     { q:'Is there a refund if leads are invalid?', a:'We verify all leads before delivery. If invalid contacts exceed 10%, we offer instant replacement credits.' },
-    { q:"Can I filter leads by location and age?", a:'Absolutely. Each package lets you filter by audience type and we support location-based filtering on select platforms.' },
+    { q:'Can I filter leads by location and age?', a:'Yes, most platform packages support filtering by age, gender, and location during checkout.' },
   ];
   const demoUser = { id:'u1', name:'Farhin Almas', email:'demo@leadflow.com', phone:'+91 98765 43210', country:'India', state:'Maharashtra', password:'demo123', walletBalance:12450, createdAt:Date.now() };
-  return {
+  const s = {
     users:[demoUser],
     currentUserId:null,
-    platforms,
-    practiceTypes,
-    packages,
+    platforms: [...platforms, practicePlatform],
+    packages: [...packages, ...practicePackages],
     orders:[],
     favorites:[],
     transactions:[{ id:'t1', userId:'u1', type:'credit', amount:12450, description:'Initial wallet load', balanceAfter:12450, createdAt:Date.now() }],
     tickets:[],
     faqs,
   };
+  return s;
 }
 
 /* ═══════════════ HELPERS ═══════════════ */
@@ -1254,50 +1084,72 @@ function togglePw(id, btn) {
   else { inp.type='password'; btn.innerHTML='<i class="fas fa-eye"></i>'; }
 }
 
-function fillDemo() {
-  document.getElementById('loginEmail').value = 'demo@leadflow.com';
-  document.getElementById('loginPassword').value = 'demo123';
+/* ═══════════════ LANDING PAGE INTERACTIONS ═══════════════ */
+function setLandingTab(tab) {
+  document.getElementById('landingGridPlatforms').classList.toggle('hidden', tab!=='platforms');
+  document.getElementById('landingGridPractice').classList.toggle('hidden', tab!=='practice');
+  const p = document.getElementById('landingTabPlatforms');
+  const q = document.getElementById('landingTabPractice');
+  if (tab==='platforms') { p.classList.add('bg-slate-900','text-white'); p.classList.remove('text-slate-600'); q.classList.remove('bg-slate-900','text-white'); q.classList.add('text-slate-600'); }
+  else { q.classList.add('bg-slate-900','text-white'); q.classList.remove('text-slate-600'); p.classList.remove('bg-slate-900','text-white'); p.classList.add('text-slate-600'); }
 }
 
-/* ═══════════════ LANDING PAGE TABS ═══════════════ */
-function showLandingTab(tab) {
-  const socialGrid = document.getElementById('landingSocialGrid');
-  const practiceGrid = document.getElementById('landingPracticeGrid');
-  const tabSocial = document.getElementById('landingTabSocial');
-  const tabPractice = document.getElementById('landingTabPractice');
-  if (tab === 'social') {
-    socialGrid.classList.remove('hidden');
-    practiceGrid.classList.add('hidden');
-    tabSocial.className = 'px-5 py-2.5 bg-white text-brand-dark rounded-full text-sm font-bold flex items-center gap-2 transition';
-    tabPractice.className = 'px-5 py-2.5 bg-white/10 text-white border border-white/20 rounded-full text-sm font-bold flex items-center gap-2 transition hover:bg-white/20';
-  } else {
-    socialGrid.classList.add('hidden');
-    practiceGrid.classList.remove('hidden');
-    tabPractice.className = 'px-5 py-2.5 bg-white text-brand-dark rounded-full text-sm font-bold flex items-center gap-2 transition';
-    tabSocial.className = 'px-5 py-2.5 bg-white/10 text-white border border-white/20 rounded-full text-sm font-bold flex items-center gap-2 transition hover:bg-white/20';
-  }
+const TESTIMONIALS = [
+  { name:'Rohan', last:'Kapoor', role:'D2C Founder', text:'LeadFlow leads convert 3x better than anything we tried before.' },
+  { name:'Simran', last:'Kaur', role:'Coaching Business', text:'Downloaded 250 leads and closed 40 calls in the first week.' },
+  { name:'Aditya', last:'Menon', role:'Real Estate Agent', text:'The LinkedIn leads are genuinely decision-makers, not random contacts.' },
+  { name:'Neha', last:'Bansal', role:'Fashion Brand', text:'Instagram leads packed with real buyer intent — huge time saver.' },
+  { name:'Karthik', last:'Iyer', role:'Freelance Trainer', text:'Practice leads let my team rehearse pitches before spending big.' },
+];
+function renderTestimonials() {
+  const track = document.getElementById('testimonialTrack');
+  const colors = ['bg-rose-500','bg-blue-500','bg-emerald-500','bg-amber-500','bg-violet-500'];
+  track.innerHTML = TESTIMONIALS.map((t,i)=>`
+    <div class="min-w-[260px] max-w-[260px] rounded-3xl overflow-hidden relative shadow-xl" style="height:340px; background:linear-gradient(160deg,#1a4d2e,#0f172a);">
+      <div class="absolute inset-0 flex items-center justify-center text-6xl text-white/10"><i class="fas fa-quote-left"></i></div>
+      <div class="absolute top-4 right-4 w-10 h-10 rounded-full ${colors[i%colors.length]} flex items-center justify-center text-white">
+        <i class="fas fa-play text-xs"></i>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/80 to-transparent">
+        <div class="text-white font-bold">${t.name} <span class="text-lime-300">${t.last}</span></div>
+        <div class="text-gray-300 text-xs mb-2">${t.role}</div>
+        <p class="text-gray-200 text-xs leading-relaxed">${t.text}</p>
+      </div>
+    </div>`).join('');
+}
+function scrollTestimonials(dir) {
+  const track = document.getElementById('testimonialTrack');
+  track.scrollBy({ left: dir*280, behavior:'smooth' });
 }
 
-function scrollCarousel(dir) {
-  const c = document.getElementById('testimonialCarousel');
-  c.scrollBy({ left: dir * 300, behavior: 'smooth' });
+function renderLandingFaqs() {
+  const faqs = [
+    { q:'What happens after I buy?', a:'You get instant access to your dashboard with CSV download and lifetime access to purchased leads.' },
+    { q:'Can I get sample leads before purchasing?', a:'Yes — a small sample pack is available for first-time users at a nominal cost.' },
+    { q:'What makes these different from cold calling data?', a:'Leads are sourced from active social platforms where users showed real intent, filtered by niche and demographics.' },
+    { q:'Is there a refund if leads are invalid?', a:'We verify all leads before delivery, and offer replacement credits if invalid contacts exceed 10%.' },
+    { q:'Can I filter leads by location and age?', a:'Yes, most packages support filtering by age, gender, and location at checkout.' },
+  ];
+  document.getElementById('landingFaqList').innerHTML = faqs.map((f,i)=>`
+    <details class="group bg-slate-50 rounded-xl p-4 cursor-pointer hover:bg-slate-100 transition" ${i===0?'open':''}>
+      <summary class="flex items-center justify-between font-semibold text-slate-900 text-sm">
+        <span>${f.q}</span>
+        <span class="chev text-slate-400"><i class="fas fa-chevron-down"></i></span>
+      </summary>
+      <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">${f.a}</p>
+    </details>`).join('');
+}
+function handleLandingContact(e) {
+  e.preventDefault();
+  e.target.reset();
+  toast("Thanks! We'll reach out within 24 hours.",'success');
 }
 
 /* ═══════════════ AUTH ═══════════════ */
 function showAuthPage(page) {
-  document.getElementById('landingShell').classList.add('hidden');
-  document.getElementById('authShell').classList.remove('hidden');
-  document.getElementById('appShell').classList.add('hidden');
   document.getElementById('loginPage').classList.toggle('hidden', page!=='login');
   document.getElementById('registerPage').classList.toggle('hidden', page!=='register');
 }
-
-function backToLanding() {
-  document.getElementById('landingShell').classList.remove('hidden');
-  document.getElementById('authShell').classList.add('hidden');
-  document.getElementById('appShell').classList.add('hidden');
-}
-
 function handleLogin(e) {
   e.preventDefault();
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
@@ -1310,7 +1162,6 @@ function handleLogin(e) {
   enterApp();
   toast(`Welcome back, ${user.name.split(' ')[0]}!`,'success');
 }
-
 function handleRegister(e) {
   e.preventDefault();
   const email = document.getElementById('regEmail').value.trim().toLowerCase();
@@ -1333,20 +1184,15 @@ function handleRegister(e) {
   enterApp();
   toast('Account created! Rs.500 welcome bonus added','success');
 }
-
 function logout() {
   state.currentUserId = null;
   saveState();
-  document.getElementById('appShell').classList.add('hidden');
-  document.getElementById('landingShell').classList.remove('hidden');
-  document.getElementById('authShell').classList.add('hidden');
+  showShell('landing');
+  showAuthPage('login');
   toast('Logged out successfully','info');
 }
-
 function enterApp() {
-  document.getElementById('landingShell').classList.add('hidden');
-  document.getElementById('authShell').classList.add('hidden');
-  document.getElementById('appShell').classList.remove('hidden');
+  showShell('app');
   const u = currentUser();
   document.getElementById('userName').textContent = u.name;
   document.getElementById('userEmail').textContent = u.email;
@@ -1367,7 +1213,6 @@ const PAGE_META = {
   wallet:    { title:'Wallet', subtitle:'Manage your balance and transactions' },
   support:   { title:'Support', subtitle:'Get help and find answers' },
 };
-
 function navigate(page) {
   document.querySelectorAll('[id^="page-"]').forEach(s=>s.classList.add('hidden'));
   const sec = document.getElementById('page-'+page);
@@ -1378,15 +1223,14 @@ function navigate(page) {
   document.getElementById('pageTitle').textContent = PAGE_META[page].title;
   document.getElementById('pageSubtitle').textContent = PAGE_META[page].subtitle;
   if (page==='dashboard') renderDashboard();
-  if (page==='browse') { currentBrowseView='social'; showBrowsePlatforms(); }
-  if (page==='orders') { orderPage=1; renderOrders(); }
+  if (page==='browse') showBrowsePlatforms();
+  if (page==='orders') renderOrders();
   if (page==='downloads') renderDownloads();
   if (page==='favorites') renderFavorites();
   if (page==='wallet') renderWallet();
   if (page==='support') renderSupport();
   if (window.innerWidth < 1024) closeSidebar();
 }
-
 function toggleSidebar() {
   const sb = document.getElementById('sidebar');
   const bd = document.getElementById('sidebarBackdrop');
@@ -1400,11 +1244,11 @@ function closeSidebar() {
 
 /* ═══════════════ WALLET UI ═══════════════ */
 function updateWalletUI() {
-  const u = currentUser(); if(!u) return;
+  const u = currentUser();
+  if (!u) return;
   document.getElementById('headerBalance').textContent = fmt(u.walletBalance);
   document.getElementById('walletBalance').textContent = fmt(u.walletBalance);
 }
-
 function updateFavBadge() {
   const u = currentUser(); if(!u) return;
   const count = state.favorites.filter(f=>f.userId===u.id).length;
@@ -1421,262 +1265,498 @@ function renderDashboard() {
   const downloads = myOrders.filter(o=>o.status==='Completed').length;
   const favCount = state.favorites.filter(f=>f.userId===u.id).length;
   const stats = [
-    { label:'Total Leads Purchased', val:fmt(totalLeads), icon:'fa-users', bg:'bg-blue-100', color:'text-blue-600' },
-    { label:'Total Orders', val:myOrders.length, icon:'fa-bag-shopping', bg:'bg-emerald-100', color:'text-emerald-600' },
-    { label:'CSV Downloads', val:downloads, icon:'fa-file-csv', bg:'bg-amber-100', color:'text-amber-600' },
-    { label:'Favorite Packages', val:favCount, icon:'fa-heart', bg:'bg-pink-100', color:'text-pink-600' },
+    { label:'Total Leads Purchased', val:fmt(totalLeads), icon:'fa-users', bg:'bg-blue-100', color:'text-blue-600', trend:'+12%' },
+    { label:'Total Orders', val:myOrders.length, icon:'fa-bag-shopping', bg:'bg-emerald-100', color:'text-emerald-600', trend:'+8%' },
+    { label:'CSV Downloads', val:downloads, icon:'fa-file-csv', bg:'bg-amber-100', color:'text-amber-600', trend:'+5%' },
+    { label:'Favorite Packages', val:favCount, icon:'fa-heart', bg:'bg-pink-100', color:'text-pink-600', trend:'+3%' },
   ];
   document.getElementById('statsRow').innerHTML = stats.map(s=>`
     <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover">
       <div class="flex items-start justify-between">
-        <div><p class="text-xs text-slate-500 font-medium">${s.label}</p><p class="text-2xl font-extrabold text-slate-900 mt-1">${s.val}</p></div>
         <div class="w-11 h-11 rounded-xl ${s.bg} ${s.color} flex items-center justify-center text-lg"><i class="fas ${s.icon}"></i></div>
+        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">${s.trend}</span>
       </div>
-    </div>
-  `).join('');
+      <div class="text-2xl font-extrabold text-slate-900 mt-3">${s.val}</div>
+      <div class="text-xs text-slate-500 mt-0.5">${s.label}</div>
+    </div>`).join('');
 
-  // Recent Orders
   const recent = myOrders.slice(-5).reverse();
-  document.getElementById('recentOrders').innerHTML = recent.length ? recent.map(o=>{
-    const statusColors = { Completed:'bg-emerald-100 text-emerald-700', Pending:'bg-amber-100 text-amber-700', Processing:'bg-blue-100 text-blue-700' };
-    return `<div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
-      <div class="w-9 h-9 rounded-lg bg-slate-200 flex items-center justify-center text-slate-600 text-sm"><i class="fas fa-bag-shopping"></i></div>
-      <div class="flex-1 min-w-0"><div class="text-sm font-semibold text-slate-900 truncate">${o.packageName}</div><div class="text-xs text-slate-500">${o.leadsCount} leads · Rs.${fmt(o.amount)}</div></div>
-      <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${statusColors[o.status]||'bg-slate-100 text-slate-600'}">${o.status}</span>
-    </div>`;
-  }).join('') : `<div class="text-center py-8 text-slate-400"><i class="fas fa-inbox text-3xl mb-3"></i><p class="text-sm">No orders yet</p></div>`;
+  const ro = document.getElementById('recentOrders');
+  if (recent.length===0) {
+    ro.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">No orders yet. <button onclick="navigate('browse')" class="text-emerald-700 font-semibold hover:underline">Browse leads</button></div>`;
+  } else {
+    ro.innerHTML = recent.map(o=>{
+      const pkg = state.packages.find(p=>p.id===o.packageId);
+      const pl = state.platforms.find(p=>p.id===o.platformId);
+      const sc = { Completed:'bg-emerald-100 text-emerald-700', Pending:'bg-orange-100 text-orange-700', Processing:'bg-blue-100 text-blue-700' };
+      return `<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br ${pl.gradient} text-white flex items-center justify-center text-sm"><i class="${pl.icon}"></i></div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold text-slate-900 truncate">${pkg?pkg.name:'Package'}</div>
+          <div class="text-xs text-slate-500">${o.leadsCount} leads • Rs.${fmt(o.amount)}</div>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full ${sc[o.status]}">${o.status}</span>
+      </div>`;
+    }).join('');
+  }
 
-  // Platform Mini Grid
-  document.getElementById('platformMiniGrid').innerHTML = state.platforms.map(p=>{
-    const platformOrders = myOrders.filter(o=>o.platformId===p.id);
-    const platformLeads = platformOrders.reduce((s,o)=>s+o.leadsCount,0);
-    return `<div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm card-hover text-center">
-      <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br ${p.gradient} flex items-center justify-center text-white text-xl mb-2"><i class="${p.icon}"></i></div>
-      <div class="text-sm font-bold text-slate-900">${p.name}</div>
-      <div class="text-xs text-slate-500 mt-0.5">${fmt(platformLeads)} leads</div>
-      <div class="text-xs font-semibold text-brand-green mt-1">₹${p.rate}/lead</div>
-    </div>`;
-  }).join('');
+  document.getElementById('platformMiniGrid').innerHTML = state.platforms.filter(p=>!p.isPractice).map(p=>`
+    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm card-hover text-center">
+      <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br ${p.gradient} text-white flex items-center justify-center text-xl"><i class="${p.icon}"></i></div>
+      <div class="text-sm font-semibold text-slate-900 mt-2">${p.name}</div>
+      <div class="text-xs text-slate-500 mt-0.5">${fmt(p.leads)} leads</div>
+    </div>`).join('');
 
   renderChart();
 }
 
+/* ═══════════════ CHART ═══════════════ */
+function updateChartRange(r) {
+  chartRange = r;
+  ['7','30','365'].forEach(x=>{
+    const el = document.getElementById('range'+x);
+    if (parseInt(x)===r) { el.classList.add('bg-white','text-slate-900','shadow-sm'); el.classList.remove('text-slate-500'); }
+    else { el.classList.remove('bg-white','text-slate-900','shadow-sm'); el.classList.add('text-slate-500'); }
+  });
+  renderChart();
+}
 function renderChart() {
   const u = currentUser();
   const myOrders = state.orders.filter(o=>o.userId===u.id);
   const days = chartRange;
-  const labels = [];
-  const data = [];
-  const now = Date.now();
+  const labels = [], data = [];
+  const now = new Date();
   for (let i=days-1; i>=0; i--) {
-    const d = new Date(now - i*86400000);
-    labels.push(d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'}));
-    const dayStart = d.setHours(0,0,0,0);
-    const dayEnd = dayStart + 86400000;
-    data.push(myOrders.filter(o=>o.createdAt>=dayStart && o.createdAt<dayEnd).reduce((s,o)=>s+o.leadsCount,0));
+    const d = new Date(now); d.setDate(now.getDate()-i);
+    const key = d.toISOString().slice(0,10);
+    labels.push(days<=7 ? d.toLocaleDateString('en-IN',{weekday:'short'}) : (days<=30 ? d.getDate() : d.toLocaleDateString('en-IN',{month:'short'})));
+    const dayOrders = myOrders.filter(o=>new Date(o.createdAt).toISOString().slice(0,10)===key);
+    data.push(dayOrders.reduce((s,o)=>s+o.leadsCount,0));
   }
-  if (activityChart) activityChart.destroy();
   const ctx = document.getElementById('activityChart').getContext('2d');
+  if (activityChart) activityChart.destroy();
   activityChart = new Chart(ctx, {
     type:'bar',
-    data:{
-      labels,
-      datasets:[{
-        label:'Leads Purchased',
-        data,
-        backgroundColor:'rgba(197,232,108,0.6)',
-        borderColor:'rgba(61,107,94,1)',
-        borderWidth:1,
-        borderRadius:6,
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{ display:false } },
-      scales:{ y:{ beginAtZero:true, grid:{ color:'rgba(0,0,0,0.04)' } }, x:{ grid:{ display:false } } }
-    }
+    data:{ labels, datasets:[{ label:'Leads Purchased', data, backgroundColor:'#3d6b5e', borderRadius:6, maxBarThickness:30 }] },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ y:{beginAtZero:true, ticks:{precision:0}}, x:{grid:{display:false}} } }
   });
 }
 
-function updateChartRange(r) {
-  chartRange = r;
-  document.getElementById('range7').className = r===7?'px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm':'px-3 py-1.5 rounded-md text-slate-500';
-  document.getElementById('range30').className = r===30?'px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm':'px-3 py-1.5 rounded-md text-slate-500';
-  document.getElementById('range365').className = r===365?'px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm':'px-3 py-1.5 rounded-md text-slate-500';
-  renderChart();
-}
-
 /* ═══════════════ BROWSE LEADS ═══════════════ */
+function setBrowseCategory(cat) {
+  currentBrowseCategory = cat;
+  const a = document.getElementById('browseCatPlatforms');
+  const b = document.getElementById('browseCatPractice');
+  if (cat==='platforms') { a.classList.add('bg-slate-900','text-white'); a.classList.remove('text-slate-600'); b.classList.remove('bg-slate-900','text-white'); b.classList.add('text-slate-600'); }
+  else { b.classList.add('bg-slate-900','text-white'); b.classList.remove('text-slate-600'); a.classList.remove('bg-slate-900','text-white'); a.classList.add('text-slate-600'); }
+  showBrowsePlatforms();
+}
 function showBrowsePlatforms() {
   document.getElementById('browsePlatforms').classList.remove('hidden');
   document.getElementById('browsePackages').classList.add('hidden');
-  document.getElementById('browsePractice').classList.add('hidden');
-  if (currentBrowseView === 'social') {
-    document.getElementById('browsePlatforms').classList.remove('hidden');
-    document.getElementById('browsePractice').classList.add('hidden');
-  } else {
-    document.getElementById('browsePlatforms').classList.add('hidden');
-    document.getElementById('browsePractice').classList.remove('hidden');
-  }
-  updateBrowseViewButtons();
-  renderPlatformGrid();
-  renderPracticeGrid();
-}
-
-function showBrowseView(view) {
-  currentBrowseView = view;
-  showBrowsePlatforms();
-}
-
-function updateBrowseViewButtons() {
-  const isSocial = currentBrowseView === 'social';
-  // Top buttons in browsePlatforms
-  const btn1 = document.getElementById('browseViewSocial');
-  const btn2 = document.getElementById('browseViewPractice');
-  if (btn1 && btn2) {
-    btn1.className = isSocial ? 'px-5 py-2.5 bg-brand-dark text-white rounded-full text-sm font-bold flex items-center gap-2 transition' : 'px-5 py-2.5 bg-slate-200 text-slate-700 rounded-full text-sm font-bold flex items-center gap-2 transition hover:bg-slate-300';
-    btn2.className = !isSocial ? 'px-5 py-2.5 bg-brand-dark text-white rounded-full text-sm font-bold flex items-center gap-2 transition' : 'px-5 py-2.5 bg-slate-200 text-slate-700 rounded-full text-sm font-bold flex items-center gap-2 transition hover:bg-slate-300';
-  }
-  // Buttons in browsePractice
-  const btn3 = document.getElementById('browseViewSocial2');
-  const btn4 = document.getElementById('browseViewPractice2');
-  if (btn3 && btn4) {
-    btn3.className = isSocial ? 'px-5 py-2.5 bg-brand-dark text-white rounded-full text-sm font-bold flex items-center gap-2 transition' : 'px-5 py-2.5 bg-slate-200 text-slate-700 rounded-full text-sm font-bold flex items-center gap-2 transition hover:bg-slate-300';
-    btn4.className = !isSocial ? 'px-5 py-2.5 bg-brand-dark text-white rounded-full text-sm font-bold flex items-center gap-2 transition' : 'px-5 py-2.5 bg-slate-200 text-slate-700 rounded-full text-sm font-bold flex-2 transition hover:bg-slate-300';
-  }
-}
-
-function renderPlatformGrid() {
-  const cardColors = ['#1a4d2e','#e2e8f0','#c5e86c','#ffffff','#f1f5f9'];
-  const textDark = [false, true, true, true, true];
-  document.getElementById('platformGrid').innerHTML = state.platforms.map((p,i)=>{
-    const isLight = textDark[i];
-    const textColor = isLight ? 'text-brand-dark' : 'text-white';
-    const descColor = isLight ? 'text-slate-600' : 'text-gray-300';
-    const bg = cardColors[i];
-    const borderCls = bg === '#ffffff' ? 'border border-slate-100' : '';
-    return `<div class="rounded-3xl p-6 relative overflow-hidden card-hover ${borderCls}" style="background:${bg};">
-      <div class="relative z-10">
-        <div class="flex items-center gap-3 mb-3">
-          <div class="w-12 h-12 bg-gradient-to-br ${p.gradient} rounded-xl flex items-center justify-center text-white text-xl shadow-lg"><i class="${p.icon}"></i></div>
-          <div><h3 class="text-xl font-extrabold ${textColor}">${p.name}</h3><div class="${isLight?'text-brand-green':'text-brand-lime'} font-bold text-sm">₹${p.rate} / lead</div></div>
+  const list = currentBrowseCategory==='platforms' ? state.platforms.filter(p=>!p.isPractice) : state.platforms.filter(p=>p.isPractice);
+  if (currentBrowseCategory==='practice') {
+    // Show the 4 practice packages directly as "platform-like" cards since they don't need an audience filter step
+    const pkgs = state.packages.filter(p=>p.platformId==='practice');
+    const u = currentUser();
+    document.getElementById('platformGrid').innerHTML = pkgs.map(p=>{
+      const isFav = state.favorites.some(f=>f.userId===u.id && f.packageId===p.id);
+      return `<div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm card-hover">
+        <div class="flex items-start justify-between">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white flex items-center justify-center text-2xl shadow-lg"><i class="fas fa-user-group"></i></div>
+          <button onclick="toggleFavorite('${p.id}')" class="w-9 h-9 rounded-full ${isFav?'bg-red-50 text-red-500':'bg-slate-100 text-slate-400'} hover:bg-red-50 hover:text-red-500 flex items-center justify-center transition"><i class="${isFav?'fas':'far'} fa-heart"></i></button>
         </div>
-        <p class="${descColor} text-sm leading-relaxed mb-4">${p.desc}</p>
-        <div class="flex items-center gap-2 mb-4">
-          ${p.audiences.map(a=>`<span class="px-2.5 py-1 ${isLight?'bg-slate-200 text-slate-600':'bg-white/10 text-white/80'} rounded-full text-xs font-medium">${a}</span>`).join('')}
+        <h3 class="text-lg font-bold text-slate-900 mt-3">${p.name}</h3>
+        <p class="text-sm text-slate-500 mt-1 leading-snug">${p.composition}</p>
+        <div class="flex items-end justify-between mt-4">
+          <div>
+            <div class="text-xs text-slate-400">Rate</div>
+            <div class="text-xl font-extrabold text-slate-900">Rs.${p.pricePerLead} <span class="text-xs font-medium text-slate-400">/ lead</span></div>
+          </div>
+          <button onclick="openBuyModal('${p.id}')" class="px-5 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">Buy Now</button>
         </div>
-        <button onclick="showPackagesForPlatform('${p.id}')" class="flex items-center gap-2">
-          <span class="w-10 h-10 ${isLight?'bg-brand-dark':'bg-white'} rounded-full flex items-center justify-center ${isLight?'text-white':'text-brand-dark'}"><i class="fas fa-arrow-right"></i></span>
-          <span class="${textColor} font-semibold text-sm">View Packages</span>
-        </button>
-      </div>
-      <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-gradient-to-br ${p.gradient} rounded-2xl opacity-15 flex items-center justify-center text-white text-4xl"><i class="${p.icon}"></i></div>
-    </div>`;
-  }).join('');
-}
-
-function renderPracticeGrid() {
-  document.getElementById('practiceGrid').innerHTML = state.practiceTypes.map((pt,i)=>{
-    const bgColors = ['#1a4d2e','#e2e8f0','#c5e86c'];
-    const isLight = i === 1 || i === 2 || i === 3;
-    const textColor = isLight ? 'text-brand-dark' : 'text-white';
-    const descColor = isLight ? 'text-slate-600' : 'text-gray-300';
-    const bg = i === 0 ? bgColors[0] : i === 1 ? bgColors[1] : i === 2 ? bgColors[2] : '#ffffff';
-    const borderCls = bg === '#ffffff' || bg === '#e2e8f0' ? 'border border-slate-200' : '';
-    return `<div class="rounded-3xl p-6 relative overflow-hidden card-hover ${borderCls}" style="background:${bg};">
-      <div class="relative z-10">
-        <div class="text-xs font-bold uppercase tracking-wider ${isLight?'text-brand-green':'text-brand-lime'} mb-2">Practice Leads</div>
-        <h3 class="text-xl font-extrabold ${textColor} mb-1">${pt.name}</h3>
-        <div class="${isLight?'text-brand-green':'text-brand-lime'} font-bold text-lg mb-2">₹${pt.rate} / lead</div>
-        <p class="${descColor} text-sm leading-relaxed mb-1">${pt.desc}</p>
-        <p class="${isLight?'text-slate-400':'text-gray-400'} text-xs mb-4">Composition: ${pt.composition}</p>
-        <button onclick="openBuyModalPractice('${pt.id}')" class="flex items-center gap-2">
-          <span class="w-10 h-10 ${isLight?'bg-brand-dark':'bg-white'} rounded-full flex items-center justify-center ${isLight?'text-white':'text-brand-dark'}"><i class="fas fa-arrow-right"></i></span>
-          <span class="${textColor} font-semibold text-sm">Buy Now</span>
-        </button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function showPackagesForPlatform(platformId) {
-  currentPlatformId = platformId;
-  currentAudience = 'All';
-  currentQuantity = 50;
-  document.getElementById('browsePlatforms').classList.add('hidden');
-  document.getElementById('browsePractice').classList.add('hidden');
-  document.getElementById('browsePackages').classList.remove('hidden');
-  const platform = state.platforms.find(p=>p.id===platformId);
-  document.getElementById('packagePlatformHeader').innerHTML = `
-    <div class="flex items-center gap-4">
-      <div class="w-14 h-14 bg-gradient-to-br ${platform.gradient} rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg"><i class="${platform.icon}"></i></div>
-      <div><h2 class="text-2xl font-extrabold text-slate-900">${platform.name} Leads</h2><p class="text-slate-500 text-sm">₹${platform.rate} per lead · ${fmt(platform.leads)} leads available</p></div>
-    </div>`;
-  // Audience filters
-  const allAudiences = ['All', ...platform.audiences];
-  document.getElementById('audienceFilters').innerHTML = allAudiences.map(a=>`
-    <button onclick="filterByAudience('${a}')" class="px-4 py-2 rounded-full text-sm font-medium transition ${a===currentAudience?'bg-brand-dark text-white':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${a}</button>
-  `).join('');
-  renderPackageGrid();
-}
-
-function filterByAudience(aud) {
-  currentAudience = aud;
-  const platform = state.platforms.find(p=>p.id===currentPlatformId);
-  const allAudiences = ['All', ...platform.audiences];
-  document.getElementById('audienceFilters').innerHTML = allAudiences.map(a=>`
-    <button onclick="filterByAudience('${a}')" class="px-4 py-2 rounded-full text-sm font-medium transition ${a===currentAudience?'bg-brand-dark text-white':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${a}</button>
-  `).join('');
-  renderPackageGrid();
-}
-
-function renderPackageGrid() {
-  const platform = state.platforms.find(p=>p.id===currentPlatformId);
-  const pkgs = state.packages.filter(pk=>pk.platformId===currentPlatformId && !pk.isPractice);
-  const filtered = currentAudience==='All' ? pkgs : pkgs.filter(pk=>pk.audience===currentAudience);
-  if (filtered.length === 0) {
-    document.getElementById('packageGrid').innerHTML = `<div class="col-span-full text-center py-12"><i class="fas fa-inbox text-4xl text-slate-300 mb-4"></i><p class="text-slate-500">No packages found for this audience.</p></div>`;
+      </div>`;
+    }).join('');
     return;
   }
-  document.getElementById('packageGrid').innerHTML = filtered.map(pk=>{
-    const isFav = state.favorites.some(f=>f.userId===currentUser().id && f.packageId===pk.id);
-    const price50 = calcPrice(currentPlatformId, 50, false);
-    const price100 = calcPrice(currentPlatformId, 100, false);
-    const price250 = calcPrice(currentPlatformId, 250, false);
+  document.getElementById('platformGrid').innerHTML = list.map(p=>`
+    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm card-hover">
+      <div class="flex items-start justify-between">
+        <div class="flex-1">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${p.gradient} text-white flex items-center justify-center text-2xl shadow-lg"><i class="${p.icon}"></i></div>
+          <h3 class="text-lg font-bold text-slate-900 mt-3">${p.name}</h3>
+          <p class="text-sm text-slate-500 mt-1 leading-snug">${p.desc}</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-3">
+        <div class="flex flex-wrap gap-1.5">
+          ${p.audiences.map(a=>`<span class="text-xs px-2.5 py-1 bg-slate-100 text-slate-600 rounded-full font-medium">${a}</span>`).join('')}
+        </div>
+        <span class="text-sm font-bold text-emerald-700 whitespace-nowrap ml-2">Rs.${p.pricePerLead}/lead</span>
+      </div>
+      <button onclick="showPackages('${p.id}')" class="w-full mt-4 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">View Packages <i class="fas fa-arrow-right ml-1"></i></button>
+    </div>`).join('');
+}
+function showPackages(platformId) {
+  currentPlatformId = platformId;
+  currentAudience = 'All';
+  document.getElementById('browsePlatforms').classList.add('hidden');
+  document.getElementById('browsePackages').classList.remove('hidden');
+  const pl = state.platforms.find(p=>p.id===platformId);
+  document.getElementById('packagePlatformHeader').innerHTML = `
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${pl.gradient} text-white flex items-center justify-center text-3xl shadow-lg"><i class="${pl.icon}"></i></div>
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">${pl.name} Leads</h2>
+        <p class="text-slate-500 text-sm">${pl.desc}</p>
+        <p class="text-emerald-700 font-bold text-sm mt-0.5">Rs.${pl.pricePerLead} / lead</p>
+      </div>
+    </div>`;
+  const audiences = ['All', ...pl.audiences];
+  document.getElementById('audienceFilters').innerHTML = audiences.map(a=>`
+    <button onclick="filterPackages('${a}')" class="px-4 py-2 rounded-full text-sm font-semibold transition ${a===currentAudience?'bg-slate-900 text-white':'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}">${a}</button>`).join('');
+  renderPackages();
+}
+function filterPackages(aud) { currentAudience = aud; showPackages(currentPlatformId); }
+function renderPackages() {
+  const u = currentUser();
+  let pkgs = state.packages.filter(p=>p.platformId===currentPlatformId);
+  if (currentAudience!=='All') pkgs = pkgs.filter(p=>p.audience===currentAudience);
+  const tagColors = { Verified:'bg-emerald-100 text-emerald-700', Premium:'bg-purple-100 text-purple-700', Hot:'bg-red-100 text-red-700', New:'bg-blue-100 text-blue-700', Trending:'bg-amber-100 text-amber-700' };
+  document.getElementById('packageGrid').innerHTML = pkgs.map(p=>{
+    const isFav = state.favorites.some(f=>f.userId===u.id && f.packageId===p.id);
     return `<div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover">
-      <div class="flex items-start justify-between mb-3">
-        <div><h4 class="font-bold text-slate-900">${pk.name}</h4><p class="text-xs text-slate-500">${pk.audience} audience</p></div>
-        <button onclick="toggleFavorite('${pk.id}')" class="w-8 h-8 rounded-lg ${isFav?'bg-red-100 text-red-500':'bg-slate-100 text-slate-400'} flex items-center justify-center hover:scale-110 transition"><i class="fas fa-heart"></i></button>
+      <div class="flex items-start justify-between">
+        <div class="flex-1">
+          <h3 class="font-bold text-slate-900">${p.name}</h3>
+          <div class="flex items-center gap-3 mt-1.5 text-sm text-slate-600">
+            <span><i class="fas fa-clock text-slate-400"></i> ${p.deliveryTime}</span>
+          </div>
+        </div>
+        <button onclick="toggleFavorite('${p.id}')" class="w-9 h-9 rounded-full ${isFav?'bg-red-50 text-red-500':'bg-slate-100 text-slate-400'} hover:bg-red-50 hover:text-red-500 flex items-center justify-center transition"><i class="${isFav?'fas':'far'} fa-heart"></i></button>
       </div>
-      <div class="flex items-center gap-2 mb-3">${pk.tags.map(t=>{
-        const tagColors = { Verified:'bg-emerald-100 text-emerald-700', Premium:'bg-purple-100 text-purple-700', Hot:'bg-red-100 text-red-700', New:'bg-blue-100 text-blue-700', Trending:'bg-amber-100 text-amber-700' };
-        return `<span class="px-2 py-0.5 rounded-md text-xs font-semibold ${tagColors[t]||'bg-slate-100 text-slate-600'}">${t}</span>`;
-      }).join('')}</div>
-      <div class="text-brand-green font-bold mb-2">₹${platform.rate} / lead</div>
-      <div class="grid grid-cols-3 gap-2 mb-3">
-        <button onclick="selectQuantityForPackage('${pk.id}',50)" class="py-2 border border-slate-200 rounded-lg text-sm font-semibold hover:border-emerald-500 hover:text-emerald-700 transition">50 · ₹${fmt(price50)}</button>
-        <button onclick="selectQuantityForPackage('${pk.id}',100)" class="py-2 border border-slate-200 rounded-lg text-sm font-semibold hover:border-emerald-500 hover:text-emerald-700 transition">100 · ₹${fmt(price100)}</button>
-        <button onclick="selectQuantityForPackage('${pk.id}',250)" class="py-2 border border-slate-200 rounded-lg text-sm font-semibold hover:border-emerald-500 hover:text-emerald-700 transition">250 · ₹${fmt(price250)}</button>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        ${p.tags.map(t=>`<span class="text-xs px-2 py-0.5 rounded-full font-semibold ${tagColors[t]||'bg-slate-100 text-slate-600'}">${t}</span>`).join('')}
+        <span class="text-xs px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-600">${p.audience}</span>
       </div>
-      <div class="flex items-center gap-2 mb-3">
-        <input id="customQty_${pk.id}" type="number" min="10" placeholder="Custom qty" class="flex-1 px-3 py-2 bg-slate-50 rounded-lg border border-slate-200 text-sm focus:border-emerald-500" />
-        <button onclick="selectCustomQuantity('${pk.id}')" class="px-3 py-2 bg-slate-100 rounded-lg text-sm font-semibold hover:bg-slate-200 transition">Calc</button>
+      <div class="flex items-end justify-between mt-4">
+        <div>
+          <div class="text-xs text-slate-400">Rate</div>
+          <div class="text-2xl font-extrabold text-slate-900">Rs.${p.pricePerLead}<span class="text-xs font-medium text-slate-400"> / lead</span></div>
+        </div>
+        <button onclick="openBuyModal('${p.id}')" class="px-5 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">Buy Now</button>
       </div>
-      <div class="text-xs text-slate-500 mb-3"><i class="fas fa-clock mr-1"></i>${pk.deliveryTime}</div>
-      <button onclick="openBuyModal('${pk.id}', 50)" class="w-full py-3 rounded-xl text-white font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">Buy Now — ₹${fmt(price50)}</button>
     </div>`;
   }).join('');
 }
 
-function selectQuantityForPackage(pkgId, qty) {
-  currentQuantity = qty;
-  const pk = state.packages.find(p=>p.id===pkgId);
-  const price = calcPrice(pk.platformId, qty, pk.isPractice);
-  openBuyModal(pkgId, qty);
+/* ═══════════════ FAVORITES ═══════════════ */
+function toggleFavorite(packageId) {
+  const u = currentUser();
+  const idx = state.favorites.findIndex(f=>f.userId===u.id && f.packageId===packageId);
+  if (idx>=0) { state.favorites.splice(idx,1); toast('Removed from favorites','info'); }
+  else { state.favorites.push({ id:uid('f'), userId:u.id, packageId }); toast('Added to favorites','success'); }
+  saveState(); updateFavBadge();
+  if (!document.getElementById('browsePackages').classList.contains('hidden')) renderPackages();
+  else if (!document.getElementById('browsePlatforms').classList.contains('hidden')) showBrowsePlatforms();
+  if (!document.getElementById('page-favorites').classList.contains('hidden')) renderFavorites();
+}
+function renderFavorites() {
+  const u = currentUser();
+  const favs = state.favorites.filter(f=>f.userId===u.id);
+  const c = document.getElementById('favoritesContent');
+  if (favs.length===0) {
+    c.innerHTML = `<div class="bg-white rounded-2xl p-12 border border-slate-100 shadow-sm text-center">
+      <div class="w-20 h-20 mx-auto rounded-full bg-red-50 text-red-300 flex items-center justify-center text-4xl"><i class="fas fa-heart"></i></div>
+      <h3 class="text-xl font-bold text-slate-900 mt-4">No Favorites Yet</h3>
+      <p class="text-slate-500 mt-1">Save packages you like for quick access later.</p>
+      <button onclick="navigate('browse')" class="mt-5 px-6 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">Browse Leads</button>
+    </div>`;
+    return;
+  }
+  const tagColors = { Verified:'bg-emerald-100 text-emerald-700', Premium:'bg-purple-100 text-purple-700', Hot:'bg-red-100 text-red-700', New:'bg-blue-100 text-blue-700', Trending:'bg-amber-100 text-amber-700', Practice:'bg-violet-100 text-violet-700' };
+  c.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">` + favs.map(f=>{
+    const p = state.packages.find(pk=>pk.id===f.packageId); if(!p) return '';
+    const pl = state.platforms.find(pl=>pl.id===p.platformId);
+    return `<div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm card-hover">
+      <div class="flex items-start justify-between">
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${pl.gradient} text-white flex items-center justify-center text-sm"><i class="${pl.icon}"></i></div>
+            <h3 class="font-bold text-slate-900 text-sm">${p.name}</h3>
+          </div>
+          <div class="flex items-center gap-3 mt-1.5 text-xs text-slate-600">
+            <span><i class="fas fa-clock text-slate-400"></i> ${p.deliveryTime}</span>
+          </div>
+        </div>
+        <button onclick="toggleFavorite('${p.id}')" class="w-9 h-9 rounded-full bg-red-50 text-red-500 hover:bg-red-100 flex items-center justify-center transition"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="flex flex-wrap gap-1.5 mt-3">${p.tags.map(t=>`<span class="text-xs px-2 py-0.5 rounded-full font-semibold ${tagColors[t]||'bg-slate-100 text-slate-600'}">${t}</span>`).join('')}</div>
+      <div class="flex items-end justify-between mt-4">
+        <div class="text-2xl font-extrabold text-slate-900">Rs.${p.pricePerLead}<span class="text-xs font-medium text-slate-400"> / lead</span></div>
+        <button onclick="openBuyModal('${p.id}')" class="px-5 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-90 transition" style="background:#3d6b5e;">Buy Now</button>
+      </div>
+    </div>`;
+  }).join('') + `</div>`;
 }
 
-function selectCustomQuantity(pkgId) {
-  const input = document.getElementById('customQty_'+pkgId);
-  const qty = parseInt(input.value);
-  if (!qty || qty < 10) { toast('Minimum 10 leads required','error'); return; }
-  currentQuantity = qty
+/* ═══════════════ ORDERS ═══════════════ */
+function renderOrders() {
+  const u = currentUser();
+  const filter = document.getElementById('orderFilter').value;
+  let orders = state.orders.filter(o=>o.userId===u.id);
+  if (filter!=='all') orders = orders.filter(o=>o.status===filter);
+  orders.sort((a,b)=>b.createdAt-a.createdAt);
+  const total = orders.length;
+  const totalPages = Math.max(1, Math.ceil(total/ORDERS_PER_PAGE));
+  if (orderPage>totalPages) orderPage = totalPages;
+  const start = (orderPage-1)*ORDERS_PER_PAGE;
+  const pageOrders = orders.slice(start, start+ORDERS_PER_PAGE);
+  const sc = { Completed:'bg-emerald-100 text-emerald-700', Pending:'bg-orange-100 text-orange-700', Processing:'bg-blue-100 text-blue-700' };
+  const body = document.getElementById('ordersBody');
+  if (pageOrders.length===0) {
+    body.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-slate-400">No orders found. <button onclick="navigate('browse')" class="text-emerald-700 font-semibold hover:underline">Browse leads</button></td></tr>`;
+  } else {
+    body.innerHTML = pageOrders.map(o=>{
+      const pkg = state.packages.find(p=>p.id===o.packageId);
+      const pl = state.platforms.find(p=>p.id===o.platformId);
+      return `<tr class="border-t border-slate-100 hover:bg-slate-50">
+        <td class="px-5 py-3.5 font-mono text-xs text-slate-600">#${o.id.slice(-6).toUpperCase()}</td>
+        <td class="px-5 py-3.5 font-medium text-slate-900">${pkg?pkg.name:'-'}</td>
+        <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5"><i class="${pl?pl.icon:''} text-slate-400"></i> ${pl?pl.name:'-'}</span></td>
+        <td class="px-5 py-3.5">${o.leadsCount}</td>
+        <td class="px-5 py-3.5 font-semibold">Rs.${fmt(o.amount)}</td>
+        <td class="px-5 py-3.5 text-slate-600">${fmtDate(o.createdAt)}</td>
+        <td class="px-5 py-3.5"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${sc[o.status]}">${o.status}</span></td>
+        <td class="px-5 py-3.5"><button onclick="viewOrder('${o.id}')" class="text-emerald-700 font-semibold text-xs hover:underline">View</button></td>
+      </tr>`;
+    }).join('');
+  }
+  document.getElementById('ordersPagination').innerHTML = `
+    <div class="text-xs text-slate-500">Showing ${pageOrders.length===0?0:start+1}–${start+pageOrders.length} of ${total}</div>
+    <div class="flex gap-1">
+      <button onclick="changeOrderPage(-1)" ${orderPage===1?'disabled':''} class="px-3 py-1.5 rounded-lg text-sm ${orderPage===1?'text-slate-300':'text-slate-700 hover:bg-slate-100'} border border-slate-200">Prev</button>
+      <span class="px-3 py-1.5 text-sm font-semibold text-slate-700">Page ${orderPage}/${totalPages}</span>
+      <button onclick="changeOrderPage(1)" ${orderPage===totalPages?'disabled':''} class="px-3 py-1.5 rounded-lg text-sm ${orderPage===totalPages?'text-slate-300':'text-slate-700 hover:bg-slate-100'} border border-slate-200">Next</button>
+    </div>`;
+}
+function changeOrderPage(dir) { orderPage += dir; renderOrders(); }
+function viewOrder(id) {
+  const o = state.orders.find(x=>x.id===id);
+  const pkg = state.packages.find(p=>p.id===o.packageId);
+  toast(`Order #${id.slice(-6).toUpperCase()} — ${pkg?pkg.name:''} (${o.status})`,'info');
+}
+
+/* ═══════════════ DOWNLOADS ═══════════════ */
+function renderDownloads() {
+  const u = currentUser();
+  const orders = state.orders.filter(o=>o.userId===u.id && o.status==='Completed');
+  const body = document.getElementById('downloadsBody');
+  if (orders.length===0) {
+    body.innerHTML = `<tr><td colspan="7" class="text-center py-10 text-slate-400">No downloads available yet.</td></tr>`;
+    return;
+  }
+  body.innerHTML = orders.map(o=>{
+    const pkg = state.packages.find(p=>p.id===o.packageId);
+    const pl = state.platforms.find(p=>p.id===o.platformId);
+    return `<tr class="border-t border-slate-100 hover:bg-slate-50">
+      <td class="px-5 py-3.5 font-mono text-xs text-slate-600">#${o.id.slice(-6).toUpperCase()}</td>
+      <td class="px-5 py-3.5 font-medium text-slate-900">${pkg?pkg.name:'-'}</td>
+      <td class="px-5 py-3.5"><span class="inline-flex items-center gap-1.5"><i class="${pl?pl.icon:''} text-slate-400"></i> ${pl?pl.name:'-'}</span></td>
+      <td class="px-5 py-3.5">${o.leadsCount}</td>
+      <td class="px-5 py-3.5 text-slate-600">${fmtDate(o.createdAt)}</td>
+      <td class="px-5 py-3.5"><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Ready</span></td>
+      <td class="px-5 py-3.5"><button onclick="downloadCSV('${o.id}')" class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition flex items-center gap-1.5"><i class="fas fa-download"></i> Download</button></td>
+    </tr>`;
+  }).join('');
+}
+function downloadCSV(orderId) {
+  const o = state.orders.find(x=>x.id===orderId);
+  if (!o) return;
+  const firstNames = ['Rahul','Priya','Amit','Neha','Sneha','Vikram','Anita','Karan','Pooja','Rohit','Divya','Arjun','Meera','Suresh','Kavya','Manish','Ritu','Sanjay','Anjali','Deepak'];
+  const lastNames = ['Sharma','Verma','Patel','Gupta','Singh','Reddy','Nair','Joshi','Kapoor','Mehta','Rao','Das','Bose','Chopra'];
+  const cities = ['Mumbai','Delhi','Bangalore','Pune','Chennai','Hyderabad','Kolkata','Ahmedabad','Jaipur','Surat','Lucknow','Nagpur'];
+  const rows = [['Name','Phone','Email','City','Source','Date']];
+  const pl = state.platforms.find(p=>p.id===o.platformId);
+  for (let i=0; i<o.leadsCount; i++) {
+    const fn = firstNames[Math.floor(Math.random()*firstNames.length)];
+    const ln = lastNames[Math.floor(Math.random()*lastNames.length)];
+    const phone = '+91' + Math.floor(6000000000 + Math.random()*3999999999);
+    const email = fn.toLowerCase() + Math.floor(Math.random()*999) + '@gmail.com';
+    const city = cities[Math.floor(Math.random()*cities.length)];
+    const date = new Date(Date.now()-Math.random()*30*86400000).toISOString().slice(0,10);
+    rows.push([`${fn} ${ln}`, phone, email, city, pl?pl.name:'Social', date]);
+  }
+  const csv = rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type:'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `leads_${orderId.slice(-6)}.csv`; a.click();
+  URL.revokeObjectURL(url);
+  toast(`CSV with ${o.leadsCount} leads downloaded`,'success');
+}
+
+/* ═══════════════ WALLET ═══════════════ */
+function renderWallet() {
+  const u = currentUser();
+  updateWalletUI();
+  const txns = state.transactions.filter(t=>t.userId===u.id).sort((a,b)=>b.createdAt-a.createdAt);
+  const body = document.getElementById('transactionsBody');
+  if (txns.length===0) {
+    body.innerHTML = `<tr><td colspan="5" class="text-center py-10 text-slate-400">No transactions yet.</td></tr>`;
+    return;
+  }
+  body.innerHTML = txns.map(t=>`
+    <tr class="border-t border-slate-100 hover:bg-slate-50">
+      <td class="px-5 py-3.5 text-slate-600">${fmtDate(t.createdAt)}</td>
+      <td class="px-5 py-3.5 text-slate-900">${t.description}</td>
+      <td class="px-5 py-3.5"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${t.type==='credit'?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${t.type==='credit'?'Credit':'Debit'}</span></td>
+      <td class="px-5 py-3.5 font-semibold ${t.type==='credit'?'text-emerald-600':'text-red-600'}">${t.type==='credit'?'+':'-'}Rs.${fmt(t.amount)}</td>
+      <td class="px-5 py-3.5 text-slate-600">Rs.${fmt(t.balanceAfter)}</td>
+    </tr>`).join('');
+}
+
+/* ═══════════════ BUY MODAL — DYNAMIC PRICING (Part 5) ═══════════════ */
+function openBuyModal(packageId) {
+  currentPackageId = packageId;
+  currentBuyQty = 50;
+  const p = state.packages.find(x=>x.id===packageId);
+  const pl = state.platforms.find(x=>x.id===p.platformId);
+  const u = currentUser();
+  document.getElementById('buyModalBody').innerHTML = `
+    <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${pl.gradient} text-white flex items-center justify-center text-xl"><i class="${pl.icon}"></i></div>
+      <div class="flex-1">
+        <div class="font-bold text-slate-900">${p.name}</div>
+        <div class="text-xs text-slate-500">${pl.name}${p.audience && p.audience!=='All' ? ' • '+p.audience : ''} • Rs.${p.pricePerLead}/lead</div>
+      </div>
+    </div>
+    <div>
+      <label class="text-sm font-medium text-slate-700 block mb-2">Select Quantity</label>
+      <div class="grid grid-cols-4 gap-2" id="qtyButtons">
+        ${[50,100,250].map(q=>`<button type="button" onclick="setBuyQty(${q})" data-qty="${q}" class="qty-btn py-2.5 rounded-xl border-2 text-sm font-semibold transition ${q===50?'border-emerald-500 bg-emerald-50 text-emerald-700':'border-slate-200 text-slate-600'}">${q}</button>`).join('')}
+        <button type="button" onclick="setBuyQty('custom')" data-qty="custom" class="qty-btn py-2.5 rounded-xl border-2 text-sm font-semibold transition border-slate-200 text-slate-600">Custom</button>
+      </div>
+      <input id="customQtyInput" type="number" min="1" placeholder="Enter custom lead count" class="hidden w-full mt-2.5 px-4 py-2.5 bg-slate-50 rounded-xl border border-slate-200 focus:border-emerald-500" oninput="onCustomQtyInput()" />
+    </div>
+    <div class="grid grid-cols-2 gap-2 text-center">
+      <div class="p-3 bg-slate-50 rounded-xl"><div class="text-xs text-slate-500">Leads</div><div class="font-bold text-slate-900" id="buyQtyDisplay">50</div></div>
+      <div class="p-3 bg-slate-50 rounded-xl"><div class="text-xs text-slate-500">Total Price</div><div class="font-bold text-slate-900" id="buyTotalDisplay">Rs.${fmt(50*p.pricePerLead)}</div></div>
+    </div>`;
+  document.getElementById('buyModalBalance').textContent = fmt(u.walletBalance);
+  updateBuyModalTotal();
+  document.getElementById('buyModal').classList.remove('hidden');
+}
+function setBuyQty(q) {
+  currentBuyQty = q;
+  document.querySelectorAll('.qty-btn').forEach(b=>{
+    const active = String(b.dataset.qty)===String(q);
+    b.classList.toggle('border-emerald-500', active);
+    b.classList.toggle('bg-emerald-50', active);
+    b.classList.toggle('text-emerald-700', active);
+    b.classList.toggle('border-slate-200', !active);
+    b.classList.toggle('text-slate-600', !active);
+  });
+  const customInput = document.getElementById('customQtyInput');
+  if (q==='custom') { customInput.classList.remove('hidden'); customInput.focus(); }
+  else { customInput.classList.add('hidden'); }
+  updateBuyModalTotal();
+}
+function onCustomQtyInput() { updateBuyModalTotal(); }
+function getEffectiveQty() {
+  if (currentBuyQty==='custom') {
+    const v = parseInt(document.getElementById('customQtyInput').value);
+    return (v && v>0) ? v : 0;
+  }
+  return currentBuyQty;
+}
+function updateBuyModalTotal() {
+  const p = state.packages.find(x=>x.id===currentPackageId);
+  const qty = getEffectiveQty();
+  document.getElementById('buyQtyDisplay').textContent = qty || 0;
+  document.getElementById('buyTotalDisplay').textContent = 'Rs.'+fmt(qty*p.pricePerLead);
+  const u = currentUser();
+  const total = qty*p.pricePerLead;
+  const btn = document.getElementById('confirmBuyBtn');
+  if (qty<=0) { btn.textContent='Enter a valid quantity'; btn.disabled=true; btn.style.opacity='0.5'; }
+  else if (u.walletBalance < total) { btn.textContent='Insufficient Balance'; btn.disabled=true; btn.style.opacity='0.5'; }
+  else { btn.textContent='Confirm Order'; btn.disabled=false; btn.style.opacity='1'; }
+}
+function closeBuyModal() { document.getElementById('buyModal').classList.add('hidden'); currentPackageId = null; }
+function confirmBuy() {
+  const u = currentUser();
+  const p = state.packages.find(x=>x.id===currentPackageId);
+  if (!p) return;
+  const qty = getEffectiveQty();
+  const total = qty*p.pricePerLead;
+  if (qty<=0) { toast('Enter a valid lead quantity','error'); return; }
+  if (u.walletBalance < total) { toast('Insufficient wallet balance','error'); return; }
+  u.walletBalance -= total;
+  const order = { id:uid('o'), userId:u.id, packageId:p.id, platformId:p.platformId, leadsCount:qty, amount:total, status:'Completed', createdAt:Date.now() };
+  state.orders.push(order);
+  state.transactions.push({ id:uid('t'), userId:u.id, type:'debit', amount:total, description:`Purchase: ${p.name} (${qty} leads)`, balanceAfter:u.walletBalance, createdAt:Date.now() });
+  saveState();
+  updateWalletUI();
+  closeBuyModal();
+  toast(`Order confirmed! ${qty} leads added to downloads`,'success');
+  setTimeout(()=>navigate('orders'), 800);
+}
+
+/* ═══════════════ ADD FUNDS MODAL ═══════════════ */
+function openAddFundsModal(preset) {
+  document.getElementById('addFundsAmount').value = preset || '';
+  document.getElementById('addFundsModal').classList.remove('hidden');
+}
+function closeAddFundsModal() { document.getElementById('addFundsModal').classList.add('hidden'); }
+function setAddFundsAmount(v) {
+  const inp = document.getElementById('addFundsAmount');
+  const cur = parseInt(inp.value)||0;
+  inp.value = cur + v;
+}
+function confirmAddFunds() {
+  const u = currentUser();
+  const amt = parseInt(document.getElementById('addFundsAmount').value);
+  if (!amt || amt<1) { toast('Enter a valid amount','error'); return; }
+  const method = document.querySelector('input[name="pm"]:checked').value;
+  u.walletBalance += amt;
+  state.transactions.push({ id:uid('t'), userId:u.id, type:'credit', amount:amt, description:`Wallet top-up via ${method}`, balanceAfter:u.walletBalance, createdAt:Date.now() });
+  saveState();
+  updateWalletUI();
+  closeAddFundsModal();
+  toast(`Rs.${fmt(amt)} added successfully via ${method}`,'success');
+}
+
+/* ═══════════════ SUPPORT ═══════════════ */
+function renderSupport() {
+  document.getElementById('faqList').innerHTML = state.faqs.map((f,i)=>`
+    <details class="group bg-slate-50 rounded-xl p-4 cursor-pointer hover:bg-slate-100 transition" ${i===0?'open':''}>
+      <summary class="flex items-center justify-between font-semibold text-slate-900 text-sm">
+        <span>${f.q}</span>
+        <span class="chev text-slate-400"><i class="fas fa-chevron-down"></i></span>
+      </summary>
+      <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">${f.a}</p>
+    </details>`).join('');
+}
+function submitTicket(e) {
+  e.preventDefault();
+  const u = currentUser();
+  const t = { id:uid('t'), userId:u.id, subject:document.getElementById('ticketSubject').value, category:document.getElementById('ticketCategory').value, message:document.getElementById('ticketMessage').value, status:'Open', createdAt:Date.now() };
+  state.tickets.push(t);
+  saveState();
+  e.target.reset();
+  toast('Ticket submitted! Our team will reach out soon','success');
+}
+
+/* ═══════════════ INIT ═══════════════ */
+(function init(){
+  renderTestimonials();
+  renderLandingFaqs();
+  if (state.currentUserId && currentUser()) {
+    enterApp();
+  } else {
+    showShell('landing');
+  }
+})();
+</script>
+</body>
+</html>
